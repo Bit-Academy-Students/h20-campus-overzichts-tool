@@ -1,8 +1,17 @@
-function randomlogocolor() {
-    const logo = document.getElementById('navlogo');
+document.getElementById("accountBtn").addEventListener("click", () =>{
+    dropDownMenu();
+});
 
-    if (logo) {
-        logo.style.backgroundColor = `rgb(${Math.round(Math.random() * 255)}, ${Math.round(Math.random() * 255)}, ${Math.round(Math.random() * 255)})`;
+let isDropDownActive = false;
+
+function dropDownMenu() {
+    const maindiv = document.getElementById("dropDown");
+    if (isDropDownActive) {
+        maindiv.setAttribute("class", "inactive")
+        isDropDownActive = false;
+    } else {
+        maindiv.setAttribute("class", "active")
+        isDropDownActive = true;
     }
 }
 
@@ -18,8 +27,6 @@ function initnavbar() {
 
     updateDisplacementHeight();
     new ResizeObserver(updateDisplacementHeight).observe(navbody);
-
-    setInterval(randomlogocolor, 3000);
 }
 
 initnavbar();

@@ -1,12 +1,17 @@
 <nav id="navbody">
     <div id="trademark">
-        <a id="navlogo" href="{{ route('dashboard') }}"></a>
-        <h3>Campus Dashboard</h3>
+        <img id="navlogo" href="{{ route('dashboard') }}" src="{{ asset('images/ETC logo zwart.png') }}" alt="trademark">
+        <h3>Dashboard</h3>
     </div>
     <div id="buttondiv">
         <a class="navbutton" href="{{ route('waterlandmap') }}">Map</a>
-        <a type="button" class="navbutton">Settings</a>
-        <a class="navbutton" href="{{ route('loginpage') }}">Logout</a>
+        <div id="dropDown">
+            <a class="navbutton" id="accountBtn">Account</a>
+            <div id="dropDownContent">
+                <a class="navbutton hidden" id="settingBtn" style="display: none;">Settings</a>
+                <a class="navbutton hidden" id="logoutBtn" style="display: none;" href="{{ route('loginpage') }}">Logout</a>
+            </div>
+        </div>
     </div>
 </nav>
 <div id="displacement" aria-hidden="true"></div>

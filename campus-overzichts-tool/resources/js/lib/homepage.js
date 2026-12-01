@@ -11,21 +11,27 @@ document.getElementById("articlesort").addEventListener("click", () => {
 });
 
 async function searchArticles(search = "", sortByName = true) {
-    //const res = await fetch("");
-    //const data = res.json();
-
-    const data = [{ title: "TESTTESTTEST", tags: ["Test", "Test", "Test"] }];
+    const res = await fetch("/api/assignments");
+    const response  = await res.json();
+    const data = response.data;
+    console.log(response);
+    console.log(data);
+    
+    
+    
 
     const maindiv = document.getElementById("articlelist");
     maindiv.innerHTML = "";
     const filteredData = data.filter((article) => {
-        if (sortByName) {
-            return article.title.toLowerCase().includes(search.toLowerCase());
-        }
+        const tagNames = (article.tags ?? []).map((tag) =>
+            typeof tag === "string" ? tag : tag.name
+        ).filter(Boolean);
 
-        return article.tags.some((tag) => tag.toLowerCase().includes(search.toLowerCase()));
+        if (sortByName) {
+            return (article.title ?? "").toLowerCase().includes(search.toLowerCase());
+        }
+        return tagNames.some((tag) => tag.toLowerCase().includes(search.toLowerCase()));
     });
-    console.log(filteredData);
     
     for (let i = 0; i < filteredData.length; i++) {
         const article = filteredData[i];
@@ -43,11 +49,16 @@ async function searchArticles(search = "", sortByName = true) {
         favContainer.setAttribute("class", "favContainer");
         tagsContainer.setAttribute("class", "tagsContainer")
         title.setAttribute("class", "articleTitle");
-        title.textContent = article.title;
+        title.textContent = article.title ?? "";
         tagslabel.setAttribute("class", "tagslabel");
         tagslabel.textContent = "Tags:";
         tags.setAttribute("class", "articleTags");
-        tags.textContent = article.tags.join(", ");
+
+        const tagNames = (article.tags ?? []).map((tag) =>
+            typeof tag === "string" ? tag : tag.name
+        ).filter(Boolean);
+        tags.textContent = tagNames.join(", ");
+        
         favButton.setAttribute("class", "favButton");
         favButton.setAttribute("type", "checkbox");
 
@@ -70,11 +81,13 @@ async function searchArticles(search = "", sortByName = true) {
     }
 }
 
-//async function searchCompanies() {
-//    const res = await fetch("");
-//    const data = res.json();
-//
-//}
+async function searchCompanies() {
+    const res = await fetch("");
+    const data = res.json();
+    console.log(data)
+    
+
+}
 
 //function displayContent() {
 //
