@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\UsersController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -27,4 +27,4 @@ Route::get('/signup', function () {
     return view('signuppage');
 })->name('signup');
 
-Route::post('/login', [UsersController::class, 'login'])->name('login');
+Route::post('/login', [UserController::class, 'login'])->name('login');

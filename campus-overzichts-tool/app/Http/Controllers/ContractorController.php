@@ -3,29 +3,29 @@
 namespace App\Http\Controllers;
 
 use App\Models\Contractor;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class ContractorController extends Controller
 {
-    //display alle Contractors
+    // display alle Contractors
     public function index()
     {
         return response()->json(Contractor::all());
     }
 
-    //nieuwe contractor
+    // nieuwe contractor
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:100'],
-            'description' => ['required', 'string', 'max:1000'],
-            'website' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email', 'max:100', 'unique:contractors,email'],
+            'name' => ['required', 'string', 'max:150'],
+            'description' => ['nullable', 'string'],
+            'website' => ['nullable', 'string', 'max:255'],
+            'email' => ['nullable', 'email', 'max:255', 'unique:contractors,email'],
             'phone' => ['nullable', 'string', 'max:30', 'unique:contractors,phone'],
-            'address' => ['required', 'string', 'max:100'],
-            'city' => ['required', 'string', 'max:50']
+            'address' => ['nullable', 'string', 'max:255'],
+            'city' => ['nullable', 'string', 'max:100'],
         ]);
 
         $contractor = Contractor::create($data);
@@ -33,31 +33,31 @@ class ContractorController extends Controller
         return response()->json($contractor, 201);
     }
 
-    //specifieke contractor
+    // specifieke contractor
     public function show(Contractor $contractor): JsonResponse
     {
         return response()->json($contractor);
     }
 
-    //edit contractor
-    public function update(Request $request, Contractor $contractor)
+    // edit contractor
+    public function update(Request $request, Contractor $contractor): JsonResponse
     {
         $data = $request->validate([
-            'name' => ['sometimes', 'string', 'max:100'],
-            'description' => ['sometimes', 'string', 'max:1000'],
-            'website' => ['sometimes', 'string', 'max:100'],
-            'email' => ['sometimes', 'email', 'max:100', Rule::unique('contractors', 'email')->ignore($contractor->id)],
+            'name' => ['sometimes', 'string', 'max:150'],
+            'description' => ['sometimes', 'nullable', 'string'],
+            'website' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'email' => ['sometimes', 'nullable', 'email', 'max:255', Rule::unique('contractors', 'email')->ignore($contractor->id)],
             'phone' => ['sometimes', 'nullable', 'string', 'max:30', Rule::unique('contractors', 'phone')->ignore($contractor->id)],
-            'address' => ['sometimes', 'string', 'max:100'],
-            'city' => ['sometimes', 'string', 'max:50']
+            'address' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'city' => ['sometimes', 'nullable', 'string', 'max:100'],
         ]);
-        
+
         $contractor->update($data);
 
         return response()->json($contractor);
     }
 
-    //delete contractor
+    // delete contractor
     public function destroy(Contractor $contractor)
     {
         $contractor->delete();
