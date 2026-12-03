@@ -1,5 +1,20 @@
+@font-face {
+    font-family: Nudista;
+    src: url(../css/fonts/nudistatrial-black.otf);
+}
+
+@font-face {
+    font-family: NudistaBold;
+    src: url(../css/fonts/NudistaTRIAL-Bold-BF676cb83c359eb.otf);
+}
+
+@font-face {
+    font-family: NudistaMedium;
+    src: url(../css/fonts/NudistaTRIAL-Medium-BF676cb83c618f4.otf);
+}
+
 html {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: Nudista;
     scrollbar-width: none;
 }
 
@@ -51,11 +66,85 @@ body {
 }
 
 #display {
-    overflow-y: scroll;
+    overflow: hidden;
     width: 50%;
     height: 100%;
     scrollbar-width: none;
     background-color: black;
+    position: relative;
+}
+
+#articleContent {
+    box-sizing: border-box;
+    height: 100%;
+    overflow-y: auto;
+    padding: 60px 24px 24px;
+    color: white;
+}
+
+#articleContent h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: white;
+}
+
+#articleContent p {
+    margin: 0;
+    color: white;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#articleContent a {
+    color: #E76762;
+}
+
+#openAssignMenu {
+    margin: 0px;
+    padding: 10px;
+    position: absolute;
+    top: 0px;
+    z-index: 2;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    border: none;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    background-color: #E53362;
+    transition: top 0.25s ease, background-color 0.2s ease;
+    font-family: NudistaMedium;
+}
+
+#openAssignMenu:hover {
+    background-color: #702183;
+}
+
+#assignMenuContent {
+    position: absolute;
+    top: 0px;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    box-sizing: border-box;
+    padding: 20px;
+    overflow-y: scroll;
+    color: white;
+    background-color: rgb(48, 48, 48);
+    border-bottom: 2px solid #E53362;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    scrollbar-width: none;
+}
+
+#display.assign-menu-open #assignMenuContent {
+    visibility: visible;
+    opacity: 1;
+}
+
+#display.assign-menu-open #openAssignMenu {
+    top: 40%;
 }
 
 #companysearch {
@@ -111,6 +200,7 @@ body {
     bottom: 0;
     width: 60px;
     box-sizing: border-box;
+    font-family: NudistaMedium;
 }
 
 #articlesort:hover {
@@ -150,6 +240,10 @@ body {
     right: 10px;
 }
 
+input {
+    font-family: NudistaMedium;
+}
+
 p#username,
 p#welcomemessage {
     margin: 0;
@@ -165,6 +259,10 @@ p#username {
     display: flex;
     flex-direction: row;
     align-items: center;
+    box-sizing: border-box;
+    height: 72px;
+    min-height: 72px;
+    flex: 0 0 72px;
     margin-top: 10px;
     border: solid 1px gray;
     background-color: black;
@@ -179,6 +277,7 @@ p#username {
     flex-direction: column;
     align-items: start;
     justify-content: space-between;
+    min-width: 0;
     width: 90%;
     margin-left: 5px;
 }
@@ -198,19 +297,28 @@ p#username {
 
 .tagsContainer {
     display: flex;
-    flex-direction: column;
-    align-items: start;
+    flex-direction: row;
+    align-items: center;
     width: 90%;
+    margin-top: 5px;
+    font-family: NudistaMedium;
 }
 
 .articleTitle {
     margin: 0;
     width: 85%;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow-wrap: anywhere;
 }
 
 .tagslabel {
     font-weight: bold;
     margin: 0;
+    margin-right: 3px;
 }
 
 .articleTags {
@@ -229,22 +337,18 @@ p#username {
 }
 
 .favButton:checked {
-    background-color: #702183;
-    border: solid 2px purple;
+    background-color: #E53362;
 }
 
-
-.articleDiv.unseen {
+div.selected {
     background-color: none;
-    background-image: linear-gradient(to right, white, white, gray);
+    background-image: linear-gradient(to right, black, black, #E53362);
 }
 
-div.articleDiv.favorited {
-    background-color: none;
-    background-image: linear-gradient(to right, white, white, goldenrod);
+#displayTitle {
+    color: white;
 }
 
-.articleDiv.selected {
-    background-color: none;
-    background-image: linear-gradient(to right, white, white, #E53362);
+#displayDesc {
+    color: white;
 }

@@ -3,63 +3,65 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ClientController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // lijst van alle Clients
     public function index()
     {
-        //
+        return response()->json(Client::all());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    // nieuwe Client aanmaken
+    public function store(Request $request): JsonResponse
     {
-        //
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'description' => ['nullable', 'string'],
+            'website' => ['nullable', 'string', 'max:255'],
+            'email' => ['nullable', 'email', 'max:255', 'unique:clients,email'],
+            'phone' => ['nullable', 'string', 'max:30', 'unique:clients,phone'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'city' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        $client = Client::create($data);
+
+        return response()->json($client, 201);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    // laat 1 specifieke client zien
+    public function show(Client $client): JsonResponse
     {
-        //
+        return response()->json($client);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Client $client)
+    // edit een client
+    public function update(Request $request, Client $client): JsonResponse
     {
-        //
+        $data = $request->validate([
+            'name' => ['sometimes', 'string', 'max:150'],
+            'description' => ['sometimes', 'nullable', 'string'],
+            'website' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'email' => ['sometimes', 'nullable', 'email', 'max:255', Rule::unique('clients', 'email')->ignore($client->id)],
+            'phone' => ['sometimes', 'string', 'nullable', 'max:30', Rule::unique('clients', 'phone')->ignore($client->id)],
+            'address' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'city' => ['sometimes', 'nullable', 'string', 'max:100'],
+        ]);
+
+        $client->update($data);
+
+        return response()->json($client);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Client $client)
+    // delete een client
+    public function destroy(Client $client): JsonResponse
     {
-        //
-    }
+        $client->delete();
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Client $client)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Client $client)
-    {
-        //
+        return response()->json(null, 204);
     }
 }

@@ -1,3 +1,18 @@
+@font-face {
+    font-family: Nudista;
+    src: url(../css/fonts/nudistatrial-black.otf);
+}
+
+@font-face {
+    font-family: NudistaBold;
+    src: url(../css/fonts/NudistaTRIAL-Bold-BF676cb83c359eb.otf);
+}
+
+@font-face {
+    font-family: NudistaMedium;
+    src: url(../css/fonts/NudistaTRIAL-Medium-BF676cb83c618f4.otf);
+}
+
 body {
     margin: 0;
 }
@@ -15,7 +30,7 @@ body {
     left: 0;
     right: 0;
     border-bottom: solid 1px gray;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: Nudista;
     position: fixed;
     z-index: 1000;
     padding: 5px;
@@ -48,7 +63,7 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: NudistaMedium;
 }
 
 a.navbutton {
@@ -56,7 +71,7 @@ a.navbutton {
     border: 1px #E76762 solid;
     border-radius: 3px;
     color: white;
-    padding: 5px;
+    padding: 8px 5px 8px 5px;
     background-color: #E53362;
     transition: all 0.5s ease;
     width: 75px;

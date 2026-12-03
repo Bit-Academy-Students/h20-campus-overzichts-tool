@@ -10,8 +10,8 @@
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     @vite([
-        'resources/css/homepage.css',
-        'resources/js/lib/homepage.js',
+        'resources/css/dashboard.css',
+        'resources/js/lib/dashboard.js',
         'resources/css/components/navbar.css',
         'resources/js/lib/navbar.js',
     ])
@@ -28,11 +28,13 @@
             <div id="articlelist"></div>
             <div id="welcome">
                 <p id="welcomemessage">Welkom Terug!</p>
-                <p id="username">User</p>
+                <p id="username">Gebruiker</p>
             </div>
         </div>
         <div id="display">
-
+            <article id="articleContent" aria-live="polite"></article>
+            <div id="assignMenuContent" aria-hidden="true"><p>Test</p></div>
+            <button id="openAssignMenu" type="button" aria-expanded="false" aria-controls="assignMenuContent">Artikel</button>
         </div>
         <div id="companysearch">
             <input id="companyinput" type="text" placeholder="Zoek Bedrijven">
