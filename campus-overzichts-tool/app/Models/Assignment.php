@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -53,5 +54,20 @@ class Assignment extends Model
     public function favoritedBy(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'assignment_favorites', 'assignment_id', 'user_id');
+    }
+
+    public function scopeWithTag(Builder $query, int $tagId): void
+    {
+        $query->whereHas('tags', function (Builder $tags) use ($tagId) {
+            $tags->where('tags.id', $tagId);
+        });
+    }
+
+    public function scopeSearch(Builder $query, string $term): void
+    {
+        $query->where(function (Builder $q) use ($term) {
+            $q->where('title', 'like', "%{$term}%")
+                ->orWhere('description', 'like', "%{$term}%");
+        });
     }
 }
