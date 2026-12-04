@@ -10,14 +10,18 @@ use Illuminate\Support\Facades\Route;
 // kijk in docs endpoints.md voor info guys
 
 // deze is open
-Route::middleware('web')->group(function () {
+Route::middleware(['web', 'throttle:5,1'])->group(function () {
     Route::post('users', [UserController::class, 'store'])->name('users.store');
 });
 
 // Alleen voor ingelogde gebruikers
-Route::middleware(['web', 'auth'])->group(function () {
-    Route::apiResource('users', UserController::class)->except('store');
+Route::middleware(['web', 'auth', 'role:municipality,admin'])->group(function () {
     Route::apiResource('assignments', AssignmentController::class);
     Route::apiResource('assignment-claims', AssignmentClaimController::class);
     Route::apiResource('assignments.tags', AssignmentTagController::class)->only(['index', 'store', 'destroy']);
+});
+
+// alleen voor admins
+Route::middleware(['web', 'auth', 'role:admin'])->group(function () {
+    Route::apiResource('users', UserController::class)->except('store');
 });
