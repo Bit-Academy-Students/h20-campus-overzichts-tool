@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Tech Campus - Map Waterland</title>
     @vite([
     'resources/css/signuppage.css',
@@ -37,7 +38,7 @@
         <form id="form">
             <div id="namealign">
                 <div class="align">
-                    <label for="name">Name:</label>
+                    <label for="firstname">Name:</label>
                     <input type="text" name="name" id="firstname">
                 </div>
                 <div class="align">
