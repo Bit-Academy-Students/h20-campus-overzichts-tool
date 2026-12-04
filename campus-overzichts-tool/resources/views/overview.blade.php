@@ -10,7 +10,6 @@
     ])
 </head>
 <body>
-    <x-navbar />
-    <iframe src="">
+    
 </body>
 </html>

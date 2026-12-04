@@ -15,7 +15,7 @@ Route::get('/login', function () {
     return view('loginpage');
 })->name('loginpage');
 
-Route::get('/map', function () {
+Route::get('/waterlandmap', function () {
     return view('waterlandmap');
 })->name('waterlandmap');
 
@@ -26,5 +26,9 @@ Route::get('/overview', function () {
 Route::get('/signup', function () {
     return view('signuppage');
 })->name('signup');
+
+Route::get('/adminpanel', function () {
+    return view('adminpanel');
+})->name('adminpanel');
 
 Route::post('/login', [UserController::class, 'login'])->name('login');

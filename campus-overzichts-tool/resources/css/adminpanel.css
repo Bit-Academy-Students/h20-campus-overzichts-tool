@@ -1,0 +1,24 @@
+@font-face {
+    font-family: Nudista;
+    src: url(../css/fonts/nudistatrial-black.otf);
+}
+
+@font-face {
+    font-family: NudistaBold;
+    src: url(../css/fonts/NudistaTRIAL-Bold-BF676cb83c359eb.otf);
+}
+
+@font-face {
+    font-family: NudistaMedium;
+    src: url(../css/fonts/NudistaTRIAL-Medium-BF676cb83c618f4.otf);
+}
+
+html {
+    font-family: Nudista;
+    scrollbar-width: none;
+}
+
+body {
+    padding: 0;
+    margin: 0;
+}

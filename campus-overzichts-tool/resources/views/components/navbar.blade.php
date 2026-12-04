@@ -1,9 +1,10 @@
 <nav id="navbody">
     <div id="trademark">
         <img id="navlogo" href="{{ route('dashboard') }}" src="{{ asset('images/ETC logo zwart.png') }}" alt="trademark">
-        <h3>Dashboard</h3>
+        <h3 id="navTitle">Dashboard</h3>
     </div>
     <div id="buttondiv">
+        <a class="navbutton" href="{{ route('dashboard') }}">Dashboard</a>
         <a class="navbutton" href="{{ route('waterlandmap') }}">Map</a>
         <div id="dropDown">
             <a class="navbutton" id="accountBtn">Account</a>
