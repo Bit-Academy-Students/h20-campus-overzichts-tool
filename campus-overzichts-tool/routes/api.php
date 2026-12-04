@@ -8,7 +8,16 @@ use Illuminate\Support\Facades\Route;
 
 // Alle routes krijgen automatisch het prefix /api
 // kijk in docs endpoints.md voor info guys
-Route::apiResource('users', UserController::class);
-Route::apiResource('assignments', AssignmentController::class);
-Route::apiResource('assignment-claims', AssignmentClaimController::class);
-Route::apiResource('assignments.tags', AssignmentTagController::class)->only(['index', 'store', 'destroy']);
+
+// deze is open
+Route::middleware('web')->group(function () {
+    Route::post('users', [UserController::class, 'store'])->name('users.store');
+});
+
+// Alleen voor ingelogde gebruikers
+Route::middleware(['web', 'auth'])->group(function () {
+    Route::apiResource('users', UserController::class)->except('store');
+    Route::apiResource('assignments', AssignmentController::class);
+    Route::apiResource('assignment-claims', AssignmentClaimController::class);
+    Route::apiResource('assignments.tags', AssignmentTagController::class)->only(['index', 'store', 'destroy']);
+});
