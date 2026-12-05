@@ -13,12 +13,20 @@ use Illuminate\Support\Facades\Route;
 
 // Alle routes krijgen automatisch het prefix /api
 // kijk in docs endpoints.md voor info guys
-Route::apiResource('users', UserController::class);
-Route::apiResource('assignments', AssignmentController::class);
-Route::apiResource('assignment-claims', AssignmentClaimController::class);
-Route::apiResource('assignments.tags', AssignmentTagController::class)->only(['index', 'store', 'destroy']);
-Route::apiResource('clients', ClientController::class);
-Route::post('client-tags', [ClientTagController::class, 'store']);
-Route::apiResource('contractors', ContractorController::class);
-Route::post('contractor-tags', [ContractorTagController::class, 'store']);
-Route::apiResource('contact-persons', ContactPersonController::class);
+
+// deze is open
+Route::middleware(['web', 'throttle:5,1'])->group(function () {
+    Route::post('users', [UserController::class, 'store'])->name('users.store');
+});
+
+// Alleen voor ingelogde gebruikers
+Route::middleware(['web', 'auth', 'role:municipality,admin'])->group(function () {
+    Route::apiResource('assignments', AssignmentController::class);
+    Route::apiResource('assignment-claims', AssignmentClaimController::class);
+    Route::apiResource('assignments.tags', AssignmentTagController::class)->only(['index', 'store', 'destroy']);
+});
+
+// alleen voor admins
+Route::middleware(['web', 'auth', 'role:admin'])->group(function () {
+    Route::apiResource('users', UserController::class)->except('store');
+});

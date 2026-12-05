@@ -3,27 +3,16 @@ document.getElementById("createAccount").addEventListener("click", () => {
 });
 
 async function createAccount() {
+    const token = document.querySelector('meta[name="csrf-token"]').content;
     const firstName = document.getElementById("firstname").value; 
     const lastName = document.getElementById("surname").value;
     const eMail = document.getElementById("email").value;
     const passWord = document.getElementById("password").value;
 
-    const checkEmail = await fetch("/api/users");
-    const checkEmailJSON = await checkEmail.json();
-
-
     if (firstName === "" || lastName === "" || eMail === "" || passWord === "") {
         window.alert("All fields must be filled out.");
         return (null);
     }
-
-    checkEmailJSON.forEach(account => {
-        if (account.email == eMail) {
-            document.getElementById("emailMessage").style.display = "block";
-            document.getElementById("emailMessage").textContent = "An account already has that email.";
-            return (null);
-        }
-    });
 
     if (passWord.length < 8) {
         document.getElementById("passwordMessage").style.display = "block";
@@ -43,6 +32,7 @@ async function createAccount() {
         headers: {
             "Accept": "application/json",
             "Content-Type": "application/json",
+            "X-CSRF-TOKEN": token,
         },
         body: JSON.stringify(constructJSON),
     });
@@ -50,5 +40,8 @@ async function createAccount() {
     if (res.status == 201) {
         const url = await res.json();
         window.location.replace(url.redirect);
+    } else {
+        document.getElementById("emailMessage").style.display = "block";
+        document.getElementById("emailMessage").textContent = "An account already has that email.";
     }
 }

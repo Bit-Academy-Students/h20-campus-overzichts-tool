@@ -70,6 +70,15 @@ dubbele koppelingen worden genegeerd. Wil je alle tags in één keer vervangen, 
 
 Fouten: `404` assignment/tag bestaat niet of tag is niet gekoppeld, `422` validatie mislukt.
 
+## Login
+
+| Methode | URL | Doel |
+|---|---|---|
+| POST | `/login` | inloggen (staat in `web.php`, niet onder `/api`) |
+
+Body: `email`, `password`, optioneel `remember`. Stuur `X-CSRF-TOKEN` mee.
+Antwoord: `200` met `{ "redirect": "..." }`, of `422` bij foute gegevens.
+
 ## Nog te doen
 
 Client, ClientTag, ContactPerson, Contractor, ContractorTag, Keywords, Sources, Tags.
