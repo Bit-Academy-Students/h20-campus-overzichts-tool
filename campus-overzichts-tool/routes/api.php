@@ -3,6 +3,11 @@
 use App\Http\Controllers\AssignmentClaimController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AssignmentTagController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ClientTagController;
+use App\Http\Controllers\ContactPersonController;
+use App\Http\Controllers\ContractorController;
+use App\Http\Controllers\ContractorTagController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
