@@ -1,10 +1,73 @@
 <?php
 
 // User Controller tests
+// i put the tests in this order
+// we got:
+// - login
+// - store
+// - show
+// - destroy
+// - index
+// - update
 
 use App\Models\User;
 
 use function Pest\Laravel\assertModelMissing;
+
+// login tests
+
+test('user can login with correct password', function () {
+    $user = User::factory()->create(['email' => 'john.doe@example.com', 'password' => 'secret123']);
+
+    $response = $this->postJson('/login', [
+        'email' => 'john.doe@example.com',
+        'password' => 'secret123',
+    ]);
+
+    $response->assertOk();
+    $this->assertAuthenticatedAs($user);
+});
+
+test('user cannot login with incorrect password', function () {
+    $user = User::factory()->create(['email' => 'john.doe@example.com', 'password' => 'secret123']);
+
+    $response = $this->postJson('/login', [
+        'email' => 'john.doe@example.com',
+        'password' => 'wrongpassword',
+    ]);
+
+    $response->assertUnprocessable();
+    $this->assertGuest();
+});
+
+test('user cannot login with non-existent email', function () {
+    $response = $this->postJson('/login', [
+        'email' => 'non.existent@example.com',
+        'password' => 'password123',
+    ]);
+
+    $response->assertUnprocessable();
+    $this->assertGuest();
+});
+
+// ratelimiting test for login route
+test('login route is rate limited', function () {
+    User::factory()->create(['email' => 'john.doe@example.com', 'password' => 'secret123']);
+
+    foreach (range(1, 5) as $_) {
+        $this->postJson('/login', [
+            'email' => 'john.doe@example.com',
+            'password' => 'wrongpassword',
+        ]);
+    }
+
+    $response = $this->postJson('/login', [
+        'email' => 'john.doe@example.com',
+        'password' => 'secret123',
+    ]);
+
+    $response->assertTooManyRequests();
+});
 
 // store tests
 
@@ -199,20 +262,89 @@ test('not logged in user cannot view all users', function () {
 
 // update tests
 
-//test('admin can update a user', function () {
-//    $admin = User::factory()->create(['role' => 'admin']);
-//    $user = User::factory()->create(['role' => 'pending']);
+test('admin can update a user', function () {
+    $admin = User::factory()->create(['role' => 'admin']);
+    $user = User::factory()->create(['role' => 'pending']);
 
-//    $response = $this->actingAs($admin)->putJson("/api/users/{$user->id}", [
-//        'first_name' => 'Updated',
-//        'last_name' => 'User',
-//        'email' => 'updated@example.com',
-//        'role' => 'municipality'
-//    ]);
-//    $response->assertOk();
-//    $this->assertModelExists($user);
-//    $this->assertEquals('Updated', $user->first_name);
-//    $this->assertEquals('User', $user->last_name);
-//    $this->assertEquals('updated@example.com', $user->email);
-//    $this->assertEquals('municipality', $user->role);
-//});
+    $response = $this->actingAs($admin)->putJson("/api/users/{$user->id}", [
+        'first_name' => 'Updated',
+        'last_name' => 'User',
+        'email' => 'updated@example.com',
+        'role' => 'municipality',
+    ]);
+    $user = $user->fresh();
+
+    $response->assertOk();
+
+    $this->assertEquals('Updated', $user->first_name);
+    $this->assertEquals('User', $user->last_name);
+    $this->assertEquals('updated@example.com', $user->email);
+    $this->assertEquals('municipality', $user->role);
+});
+
+test('admin can update only certain fields of a user', function () {
+    $admin = User::factory()->create(['role' => 'admin']);
+    $user = User::factory()->create(['role' => 'pending']);
+
+    $response = $this->actingAs($admin)->patchJson("/api/users/{$user->id}", [
+        'first_name' => 'Updated',
+        'last_name' => 'User',
+        'email' => 'updated@example.com',
+    ]);
+    $user = $user->fresh();
+
+    $response->assertOk();
+
+    $this->assertEquals('Updated', $user->first_name);
+    $this->assertEquals('User', $user->last_name);
+    $this->assertEquals('updated@example.com', $user->email);
+    $this->assertEquals('pending', $user->role);
+});
+
+test('non-admin cannot update a user', function ($role) {
+    $user = User::factory()->create(['role' => $role]);
+    $otherUser = User::factory()->create();
+    $oldEmail = $otherUser->email;
+    $response = $this->actingAs($user)->patchJson("/api/users/{$otherUser->id}", [
+        'first_name' => 'Updated',
+        'last_name' => 'User',
+        'email' => 'updated@example.com',
+    ]);
+    $otherUser = $otherUser->fresh();
+
+    $response->assertForbidden();
+    $this->assertNotEquals('Updated', $otherUser->first_name);
+    $this->assertNotEquals('User', $otherUser->last_name);
+    $this->assertEquals($oldEmail, $otherUser->email);
+})->with(['municipality', 'pending']);
+
+test('update rejects taken email', function () {
+    $admin = User::factory()->create(['role' => 'admin']);
+    $user = User::factory()->create(['email' => 'taken@example.com']);
+    $otherUser = User::factory()->create(['email' => 'other@example.com']);
+    $oldEmail = $otherUser->email;
+
+    $response = $this->actingAs($admin)->patchJson("/api/users/{$otherUser->id}", [
+        'email' => 'taken@example.com',
+    ]);
+    $otherUser = $otherUser->fresh();
+
+    $response->assertUnprocessable();
+    $response->assertJsonValidationErrors('email');
+    $this->assertEquals($oldEmail, $otherUser->email);
+});
+
+test('not logged in user cannot update a user', function () {
+    $otherUser = User::factory()->create();
+    $oldEmail = $otherUser->email;
+
+    $response = $this->patchJson("/api/users/{$otherUser->id}", [
+        'first_name' => 'Updated',
+        'last_name' => 'User',
+        'email' => 'updated@example.com',
+    ]);
+    $otherUser = $otherUser->fresh();
+
+    $response->assertUnauthorized();
+    $this->assertEquals($oldEmail, $otherUser->email);
+});
