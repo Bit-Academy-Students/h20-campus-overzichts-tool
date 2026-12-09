@@ -28,16 +28,22 @@ class AssignmentController extends Controller
             'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
         ]);
 
-        $assignments = Assignment::with(['client', 'tags', 'claim'])
-            ->where(collect($filters)->only(['status', 'priority', 'client_id'])->all())
-            ->when($filters['tag'] ?? null, fn ($q, $tag) => $q->whereHas('tags', fn ($q) => $q->where('tags.id', $tag)))
-            ->when($filters['search'] ?? null, fn ($q, $search) => $q->where(fn ($q) => $q
-                ->where('title', 'like', "%{$search}%")
-                ->orWhere('description', 'like', "%{$search}%")))
-            ->orderBy($filters['sort'] ?? 'scraped_at', $filters['direction'] ?? 'desc')
-            ->paginate($filters['per_page'] ?? 25);
+        $query = Assignment::with(['client', 'tags', 'claim'])
+            ->where(Arr::only($filters, ['status', 'priority', 'client_id']));
 
-        return response()->json($assignments);
+        if (isset($filters['tag'])) {
+            $query->withTag($filters['tag']);
+        }
+
+        if (isset($filters['search'])) {
+            $query->search($filters['search']);
+        }
+
+        $sort = $filters['sort'] ?? 'scraped_at';
+        $direction = $filters['direction'] ?? 'desc';
+        $perPage = $filters['per_page'] ?? 25;
+
+        return response()->json($query->orderBy($sort, $direction)->paginate($perPage));
     }
 
     // POST /api/assignments - aanmaken
@@ -65,9 +71,9 @@ class AssignmentController extends Controller
     // GET /api/assignments/{id} - één assignment
     public function show(Assignment $assignment): JsonResponse
     {
-        return response()->json(
-            $assignment->load([...self::RELATIONS, 'claim.user', 'claim.contractor'])
-        );
+        $assignment->load([...self::RELATIONS, 'claim.user', 'claim.contractor']);
+
+        return response()->json($assignment);
     }
 
     // PATCH /api/assignments/{id} - wijzigen

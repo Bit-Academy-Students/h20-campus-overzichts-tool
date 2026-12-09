@@ -63,6 +63,10 @@ om aan opdrachten te kunnen werken>`
 
 ## 🧍‍♀️ User Stories (MoSCoW)
 
+> **Let op:** de user stories hieronder zijn **epics**. Elke epic is te groot om in één sprint af te ronden
+> en is daarom opgedeeld in meerdere kleinere stukken. Die kleinere stukken zijn de **individuele user stories**
+> die we per sprint inplannen en uitvoeren (zie GitHub Projects).
+
 ### ✅ Must have (M)
 - [ ] `<Als casual geruiker wil ik artikelen kunnen selecteren en lezen>`  
 - [ ] `<Als casual gebruiker wil ik kunnen opzoeken welke bedrijven aanwezig zijn>`
@@ -86,33 +90,40 @@ om aan opdrachten te kunnen werken>`
 ## 🗓️ Wanneer
 
 ### Sprints
-- Duur per sprint: **1 week**
-- Startdatum Sprint 1: `<15-06-2026>`
-- Totale duur traject (optioneel): `<3 weken>`
+- Duur per sprint: **2 weken**
+- Startdatum Sprint 1: `<28-10-2026>` (week van 1 november)
+- Totale duur traject: `<4 sprints, tot de kerstvakantie>`
 
-### Meetings (fysiek – Lokaal Mars, Bit Academy)
+| Sprint       | Periode                  |
+| ------------ | ------------------------ |
+| **Sprint 1** | 28 okt – 9 nov 2026      |
+| **Sprint 2** | 10 nov – 23 nov 2026     |
+| **Sprint 3** | 24 nov – 7 dec 2026      |
+| **Sprint 4** | 8 dec – 18 dec 2026      |
+
+### Meetings (fysiek – Bit Academy)
 
 | Type                                       | Datum          | Tijd    | Locatie               |
 | ------------------------------------------ | -------------- | ------- | --------------------- |
-| Sprint 1 **planning**                      | `<12 06 2026>` | `13:30` | Lokaal purmerend      |
-| Sprint 2 **review + planning**             | `<19 06 2026>` | `10:00` | Lokaal purmerend      |
-| Sprint 2 **retrospective**                 | `<19 06 2026>` | `11:00` | Lokaal purmerend      |
-| Sprint 3 **halfway presentatie**           | `<19 06 2026>` | `12:00` | Lokaal purmerend      |
-| Sprint 4 **review + planning**             | `<26 06 2026>` | `10:00` | Lokaal purmerend      |
-| Sprint 4 **retrospective**                 | `<03 07 2026>` | `10:00` | Lokaal purmerend      |
-| Sprint 4 **eindpresentatie**               | `<03 07 2026>` | `12:00` | Lokaal purmerend      |
+| Sprint 1 **planning**                      | `<28 10 2026>` | `13:30` | Lokaal purmerend      |
+| Sprint 2 **review + planning**             | `<10 11 2026>` | `10:00` | Lokaal purmerend      |
+| Sprint 2 **retrospective**                 | `<24 11 2026>` | `11:00` | Lokaal purmerend      |
+| Sprint 3 **halfway presentatie**           | `<24 11 2026>` | `12:00` | Lokaal purmerend      |
+| Sprint 4 **review + planning**             | `<08 12 2026>` | `10:00` | Lokaal purmerend      |
+| Sprint 4 **retrospective**                 | `<18 12 2026>` | `10:00` | Lokaal purmerend      |
+| Sprint 4 **eindpresentatie**               | `<18 12 2026>` | `12:00` | Lokaal purmerend      |
 
 > Pas data aan op basis van jouw kalender. Alle meetings zijn fysiek, tenzij anders afgesproken met de coach/klant.
 
 ### Dagelijkse stand-up
 - Tijd: **09:00** (max. 15 min)
-- Locatie: **fysiek in Lokaal Aarde**
+- Locatie: **fysiek in Lokaal**
 - Doel: *Gisteren / Vandaag / Blokkades*
 
 ### Teaminzet & beschikbaarheid
 - **Minimale aanwezigheid:** **di, wo, do, vr** voor alle teamleden
 - Overzicht per persoon:
-  - `<Tomas>` : `<Dinsdag (09:30-15:00 vakles rekenen), Woensdag (08:30-15:00), Donderdag (08:30-15:00), Vrijdag (08:30-15:00)>`
+  - `<Tomas>` : `<Dinsdag (09:30-15:00), Woensdag (08:30-15:00), Donderdag (08:30-15:00), Vrijdag (08:30-15:00)>`
   - `<Arne>`  : `<Dinsdag (08:30-15:00), Woensdag (08:30-15:00), Donderdag (08:30-15:00), Vrijdag (08:30-15:00)>`
   - `<Jairo>` : `<Dinsdag (08:30-15:00), Woensdag (08:30-15:00), Donderdag (08:30-15:00), Vrijdag (08:30-15:00)>`
   - `<Rafael>`: `<Dinsdag (08:30-15:00), Woensdag (08:30-15:00), Donderdag (08:30-15:00), Vrijdag (08:30-15:00)>`
@@ -124,9 +135,9 @@ om aan opdrachten te kunnen werken>`
 - [X] Bij langdurige afwezigheid: taken herverdelen (Scrum Master)
 
 **Communicatiekanalen**
-- **Team:** Mattermost (`<kanaalnaam>`)
+- **Team:** discord (`<tech campus project>`)
 - **Code & planning:** GitHub Projects (Bit Academy template)
-- **Klantcontact:** e-mail (`<ties@bit-academy.nl>`)
+- **Klantcontact:** e-mail (`<nga.d.jong@purmerend.nl>`)
 
 ---
 
