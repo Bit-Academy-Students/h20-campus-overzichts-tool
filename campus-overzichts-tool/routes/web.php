@@ -15,6 +15,10 @@ Route::get('/overview', function () {
     return view('overview');
 })->name('overview');
 
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->name('dashboard');
+
 Route::get('/signup', function () {
     return view('signuppage');
 })->name('signup');

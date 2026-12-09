@@ -1,6 +1,6 @@
 <nav id="navbody">
     <div id="trademark">
-        <img id="navlogo" href="{{ route('dashboard') }}" src="{{ asset('images/ETC logo zwart.png') }}" alt="trademark">
+        <img id="navlogo" src="{{ asset('images/ETC logo zwart.png') }}" alt="trademark">
         <h3 id="navTitle">Dashboard</h3>
     </div>
     <div id="buttondiv">

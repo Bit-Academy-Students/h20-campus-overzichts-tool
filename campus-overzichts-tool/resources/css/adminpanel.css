@@ -22,3 +22,160 @@ body {
     padding: 0;
     margin: 0;
 }
+
+#display {
+    width: 100%;
+    height: 89.1vh;
+    background-color: black;
+}
+
+#verticalDisplay {
+    height: 100%;
+    width: 75%;
+    border-right: solid 1px gray;
+}
+
+#companyManage {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 50%;
+    padding: 8px 12px 12px;
+    border-bottom: 0.5px solid gray;
+    background-color: rgb(48, 48, 48);
+    position: relative;
+}
+
+#userManage {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 50%;
+    padding: 8px 12px 12px;
+    border-bottom: 0.5px solid gray;
+    background-color: rgb(48, 48, 48);
+    position: relative;
+}
+
+#userList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: solid 1px gray;
+    background-color: rgb(72, 72, 72);
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+
+#userBar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    width: 100%;
+    min-height: 44px;
+}
+
+#companyList {
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: solid 1px gray;
+    background-color: rgb(72, 72, 72);
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+
+#userBarSort, #companyBarSort {
+    border: 1px #E76762 solid;
+    border-radius: 3px;
+    color: white;
+    padding: 8px 5px 8px 5px;
+    background-color: #E53362;
+    transition: all 0.5s ease;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+#userBarSort {
+    width: 150px;
+}
+
+#userBarSort:hover, #companyBarSort:hover {
+    background-color: #702183;
+    font-weight: bold;
+    border: 1px purple solid;
+}
+
+.userCard {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 12px;
+    box-sizing: border-box;
+    border: solid 1px gray;
+    background-color: black;
+    width: 99%;
+    padding: 12px 16px;
+    color: white;
+    border-radius: 5px;
+}
+
+#userList > .userCard:first-child {
+    margin-top: 8px;
+}
+
+#userList > .userCard:last-child {
+    margin-bottom: 8px;
+}
+
+.userCard > p {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.userCard > details[open] {
+    flex: 0 0 100%;
+}
+
+.userCard > details:not([open]) {
+    margin-left: auto;
+}
+
+.userCard > details > summary {
+    cursor: pointer;
+}
+
+.userCard > details > button {
+    margin: 8px 8px 0 0;
+}
+
+.approveButton {
+    background-color: #E53362;
+    border-radius: 5px;
+    border: solid 1px #E76762;
+    color: white;
+    padding: 5px 8px 5px 8px;
+} 
+
+.denyButton {
+    background-color: gray;
+    border-radius: 5px;
+    border: solid 1px darkgray;
+    color: white;
+    padding: 5px 8px 5px 8px;
+}
