@@ -56,14 +56,14 @@ async function loadUsers(filter) {
         deny.setAttribute("class", "denyButton");
 
         approve.addEventListener("click", () => {
-            const res = fetch("/login", {
+            const res = fetch(`api/users/${account.id}`, {
                 method: "PATCH",
                 headers: {
                     "Accept": "application/json",
                     "Content-Type": "application/json",
                     "X-CSRF-TOKEN": token,
                 },
-                body: JSON.stringify(stringifyJSON),
+                body: ,
             });
 
         });
