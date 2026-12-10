@@ -9,6 +9,11 @@
         <div id="dropDown">
             <a class="navbutton" id="accountBtn">Account</a>
             <div id="dropDownContent">
+                @auth
+                    @if (auth()->user()->role === 'admin')
+                        <a class="navbutton" href="{{ route('adminpanel') }}">Admin Panel</a>
+                    @endif
+                @endauth
                 <a class="navbutton hidden" id="settingBtn" style="display: none;">Settings</a>
                 <a class="navbutton hidden" id="logoutBtn" style="display: none;" href="{{ route('loginpage') }}">Logout</a>
             </div>

@@ -170,6 +170,7 @@ body {
     border: solid 1px #E76762;
     color: white;
     padding: 5px 8px 5px 8px;
+    cursor: pointer;
 } 
 
 .denyButton {
@@ -178,4 +179,5 @@ body {
     border: solid 1px darkgray;
     color: white;
     padding: 5px 8px 5px 8px;
+    cursor: pointer;
 }

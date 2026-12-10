@@ -7,24 +7,19 @@ Route::get('/login', function () {
     return view('loginpage');
 })->name('loginpage');
 
-Route::get('/waterlandmap', function () {
-    return view('waterlandmap');
-})->name('waterlandmap');
-
-Route::get('/overview', function () {
-    return view('overview');
-})->name('overview');
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->name('dashboard');
-
 Route::get('/signup', function () {
     return view('signuppage');
 })->name('signup');
 
-Route::get('/adminpanel', function () {
-    return view('adminpanel');
-})->name('adminpanel');
+Route::post('/login', [UserController::class, 'login'])->name('login')->middleware('throttle:5,1');
 
-Route::post('/login', [UserController::class, 'login'])->name('login');
+Route::middleware(['auth', 'role:municipality,admin'])->group(function () {
+    Route::get('/', fn() => view('dashboard'));
+    Route::get('/dashboard', fn() => view('dashboard'))->name('dashboard');
+    Route::get('/map', fn() => view('waterlandmap'))->name('waterlandmap');
+    Route::get('/overview', fn() => view('overview'))->name('overview');
+});
+
+route::middleware(['auth', 'role:admin'])->group(function(){
+    Route::get('/adminpanel', fn() => view('adminpanel'))->name('adminpanel');
+});
