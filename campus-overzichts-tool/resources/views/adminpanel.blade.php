@@ -40,6 +40,7 @@
         <div id="articleManage">
             <div id="articleBar">
                 <p id="articleBarTitle">Artikel Beheer</p>
+                <input id="articleSearch" type="search" placeholder="Zoek op titel..." aria-label="Zoek artikelen op titel">
             </div>
             <div id="articleList"></div>
         </div>

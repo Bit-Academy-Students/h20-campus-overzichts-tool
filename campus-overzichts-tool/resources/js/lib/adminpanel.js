@@ -5,6 +5,7 @@ changeNavbarTitle("Admin Panel");
 loadUsers("pending");
 loadContractors();
 loadArticles();
+document.getElementById("articleSearch").addEventListener("input", filterArticlesByTitle);
 document.getElementById("userBarSort").addEventListener("click", () => {
     cycleSort();
 })
@@ -183,7 +184,9 @@ async function loadArticles() {
 
     maindiv.replaceChildren();
     articles.forEach((article) => {
-        const card = document.createElement("form");
+        const card = document.createElement("details");
+        const summary = document.createElement("summary");
+        const form = document.createElement("form");
         const titleLabel = document.createElement("label");
         const titleInput = document.createElement("input");
         const tagsLabel = document.createElement("p");
@@ -193,6 +196,9 @@ async function loadArticles() {
         const remove = document.createElement("button");
 
         card.className = "articleAdminCard";
+        card.dataset.articleTitle = (article.title ?? "").toLowerCase();
+        summary.textContent = article.title ?? "Untitled article";
+        form.className = "articleAdminForm";
         titleLabel.textContent = "Titel";
         titleInput.type = "text";
         titleInput.value = article.title ?? "";
@@ -219,7 +225,7 @@ async function loadArticles() {
         remove.textContent = "Verwijderen";
         remove.className = "denyButton";
 
-        card.addEventListener("submit", async (event) => {
+        form.addEventListener("submit", async (event) => {
             event.preventDefault();
             const token = document.querySelector('meta[name="csrf-token"]').content;
             const update = await fetch(`/api/assignments/${article.id}`, {
@@ -262,8 +268,17 @@ async function loadArticles() {
         });
 
         actions.append(save, remove);
-        card.append(titleLabel, tagsLabel, tagsSelect, actions);
+        form.append(titleLabel, tagsLabel, tagsSelect, actions);
+        card.append(summary, form);
         maindiv.appendChild(card);
+    });
+    filterArticlesByTitle();
+}
+
+function filterArticlesByTitle() {
+    const search = document.getElementById("articleSearch").value.trim().toLowerCase();
+    document.querySelectorAll(".articleAdminCard").forEach((card) => {
+        card.hidden = !card.dataset.articleTitle.includes(search);
     });
 }
 
