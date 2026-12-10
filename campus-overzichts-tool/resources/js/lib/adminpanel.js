@@ -4,6 +4,7 @@ changeNavbarTitle("Admin Panel");
 
 loadUsers("pending");
 loadContractors();
+loadArticles();
 document.getElementById("userBarSort").addEventListener("click", () => {
     cycleSort();
 })
@@ -152,6 +153,120 @@ async function loadContractors() {
     });
 }
 
+async function loadArticles() {
+    const maindiv = document.getElementById("articleList");
+    maindiv.textContent = "Artikelen laden...";
+
+    const articles = [];
+    let page = 1;
+    let lastPage = 1;
+
+    do {
+        const response = await fetch(`/api/assignments?per_page=100&page=${page}`, {
+            headers: { "Accept": "application/json" },
+        });
+        if (!response.ok) {
+            maindiv.textContent = "Artikelen konden niet worden geladen.";
+            return;
+        }
+
+        const result = await response.json();
+        articles.push(...(result.data ?? []));
+        lastPage = result.last_page ?? 1;
+        page += 1;
+    } while (page <= lastPage);
+
+    const availableTags = new Map();
+    articles.forEach((article) => {
+        (article.tags ?? []).forEach((tag) => availableTags.set(tag.id, tag.name));
+    });
+
+    maindiv.replaceChildren();
+    articles.forEach((article) => {
+        const card = document.createElement("form");
+        const titleLabel = document.createElement("label");
+        const titleInput = document.createElement("input");
+        const tagsLabel = document.createElement("p");
+        const tagsSelect = document.createElement("select");
+        const actions = document.createElement("div");
+        const save = document.createElement("button");
+        const remove = document.createElement("button");
+
+        card.className = "articleAdminCard";
+        titleLabel.textContent = "Titel";
+        titleInput.type = "text";
+        titleInput.value = article.title ?? "";
+        titleInput.required = true;
+        titleInput.maxLength = 200;
+        titleLabel.appendChild(titleInput);
+
+        tagsLabel.textContent = "Selecteer Tags";
+        tagsSelect.multiple = true;
+        tagsSelect.setAttribute("aria-label", `Tags voor ${article.title ?? "artikel"}`);
+        availableTags.forEach((name, id) => {
+            const option = document.createElement("option");
+            option.value = id;
+            option.textContent = name;
+            option.selected = (article.tags ?? []).some((tag) => Number(tag.id) === Number(id));
+            tagsSelect.appendChild(option);
+        });
+
+        actions.className = "articleAdminActions";
+        save.type = "submit";
+        save.className = "articleSaveButton";
+        save.textContent = "Opslaan";
+        remove.type = "button";
+        remove.textContent = "Verwijderen";
+        remove.className = "denyButton";
+
+        card.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const token = document.querySelector('meta[name="csrf-token"]').content;
+            const update = await fetch(`/api/assignments/${article.id}`, {
+                method: "PATCH",
+                headers: {
+                    "Accept": "application/json",
+                    "Content-Type": "application/json",
+                    "X-CSRF-TOKEN": token,
+                },
+                body: JSON.stringify({
+                    title: titleInput.value.trim(),
+                    tags: Array.from(tagsSelect.selectedOptions, (option) => Number(option.value)),
+                }),
+            });
+
+            if (update.ok) {
+                await loadArticles();
+            } else {
+                window.alert("Artikel kon niet worden opgeslagen.");
+            }
+        });
+
+        remove.addEventListener("click", async () => {
+            if (!window.confirm(`Weet je zeker dat je “${article.title}” wilt verwijderen?`)) return;
+
+            const token = document.querySelector('meta[name="csrf-token"]').content;
+            const deletion = await fetch(`/api/assignments/${article.id}`, {
+                method: "DELETE",
+                headers: {
+                    "Accept": "application/json",
+                    "X-CSRF-TOKEN": token,
+                },
+            });
+
+            if (deletion.ok) {
+                await loadArticles();
+            } else {
+                window.alert("Artikel kon niet worden verwijderd.");
+            }
+        });
+
+        actions.append(save, remove);
+        card.append(titleLabel, tagsLabel, tagsSelect, actions);
+        maindiv.appendChild(card);
+    });
+}
+
 
 function cycleSort() {
     const button = document.getElementById("userBarSort");
@@ -170,5 +285,3 @@ function cycleSort() {
 
     loadUsers(filter);
 }
-
-

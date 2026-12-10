@@ -24,6 +24,7 @@ body {
 }
 
 #display {
+    display: flex;
     width: 100%;
     height: 89.1vh;
     background-color: black;
@@ -32,7 +33,127 @@ body {
 #verticalDisplay {
     height: 100%;
     width: 75%;
+    flex: 0 0 75%;
     border-right: solid 1px gray;
+}
+
+#articleManage {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+    box-sizing: border-box;
+    width: 25%;
+    min-width: 0;
+    height: 100%;
+    padding: 8px 12px 12px;
+    background-color: rgb(48, 48, 48);
+    color: white;
+}
+
+#articleBar {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+#articleBarTitle {
+    margin: 0;
+}
+
+#articleList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    border: solid 1px gray;
+    border-radius: 5px;
+    background-color: rgb(72, 72, 72);
+    padding: 8px 0;
+    scrollbar-width: none;
+}
+
+.articleAdminCard {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 96%;
+    padding: 10px;
+    border: solid 1px gray;
+    border-radius: 5px;
+    background-color: black;
+    color: white;
+}
+
+.articleAdminCard label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.articleAdminCard input,
+.articleAdminCard select {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 6px;
+    scrollbar-width: none;
+}
+
+.articleAdminCard select {
+    min-height: 90px;
+}
+
+.articleAdminCard p {
+    margin: 0;
+}
+
+.articleAdminActions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.articleAdminActions button {
+    cursor: pointer;
+    padding: 6px 8px;
+}
+
+.articleAdminActions .articleSaveButton {
+    border: 1px solid #E76762;
+    border-radius: 3px;
+    color: white;
+    background-color: #E53362;
+    transition: all 0.5s ease;
+}
+
+.articleAdminActions .articleSaveButton:hover {
+    background-color: #702183;
+    font-weight: bold;
+    border-color: purple;
+}
+
+@media (max-width: 900px) {
+    #display {
+        height: auto;
+        min-height: 89.1vh;
+        flex-direction: column;
+    }
+
+    #verticalDisplay,
+    #articleManage {
+        width: 100%;
+        flex-basis: auto;
+    }
+
+    #verticalDisplay {
+        min-height: 80vh;
+    }
+
+    #articleManage {
+        min-height: 60vh;
+    }
 }
 
 #companyManage {

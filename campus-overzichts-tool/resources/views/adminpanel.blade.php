@@ -37,8 +37,11 @@
                 </div>
             </div>
         </div>
-        <div id="">
-
+        <div id="articleManage">
+            <div id="articleBar">
+                <p id="articleBarTitle">Artikel Beheer</p>
+            </div>
+            <div id="articleList"></div>
         </div>
     </div>
 </body>
