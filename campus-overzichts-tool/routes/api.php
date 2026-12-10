@@ -24,6 +24,11 @@ Route::middleware(['web', 'auth', 'role:municipality,admin'])->group(function ()
     Route::apiResource('assignments', AssignmentController::class);
     Route::apiResource('assignment-claims', AssignmentClaimController::class);
     Route::apiResource('assignments.tags', AssignmentTagController::class)->only(['index', 'store', 'destroy']);
+    Route::apiResource('clients', ClientController::class);
+    Route::apiResource('client-tags', ClientTagController::class)->only('store');
+    Route::apiResource('contact-persons', ContactPersonController::class);
+    Route::apiResource('contractors', ContractorController::class);
+    Route::apiResource('contractor-tags', ContractorTagController::class)->only('store');
 });
 
 // alleen voor admins
