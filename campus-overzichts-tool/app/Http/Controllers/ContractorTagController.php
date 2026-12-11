@@ -1,5 +1,7 @@
 <?php
 
+// Tags van een contractor (pivot contractor_tags), zie docs/endpoints.md
+
 namespace App\Http\Controllers;
 
 use App\Models\Contractor;
@@ -8,7 +10,7 @@ use Illuminate\Http\Request;
 
 class ContractorTagController extends Controller
 {
-    // koppeling
+    // POST /api/contractor-tags - tag koppelen aan een contractor
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([

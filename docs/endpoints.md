@@ -2,6 +2,24 @@
 
 Routes staan in `campus-overzichts-tool/routes/api.php` (prefix `/api`) en geven JSON terug.
 Stuur altijd `Accept: application/json` mee.
+`PUT` werkt hetzelfde als `PATCH`: je hoeft alleen de velden te sturen die je wilt wijzigen.
+Bij succes: `200` bij ophalen of wijzigen, `201` bij aanmaken, `204` zonder inhoud bij verwijderen.
+
+De `/api`-endpoints vragen nu geen login.
+
+## Login
+
+| Methode | URL | Doel |
+|---|---|---|
+| POST | `/login` | inloggen |
+
+Deze route staat in `routes/web.php`, dus zonder prefix `/api` en met een CSRF-token (header `X-CSRF-TOKEN`).
+
+Body: `email` (verplicht), `password` (verplicht), `remember` (optioneel, `true` om ingelogd te blijven).
+
+Bij succes: `200` met `redirect`, de URL van het dashboard.
+
+Fouten: `419` CSRF-token ontbreekt of klopt niet, `422` validatie mislukt of verkeerde gegevens.
 
 ## Users
 
@@ -12,6 +30,12 @@ Stuur altijd `Accept: application/json` mee.
 | POST | `/api/users` | nieuwe user (rol is altijd `pending`) |
 | PATCH | `/api/users/{id}` | user wijzigen / goedkeuren |
 | DELETE | `/api/users/{id}` | user verwijderen |
+
+Body voor POST: `first_name`, `last_name`, `email` (uniek), `password` (minimaal 8 tekens), allemaal verplicht.
+Body voor PATCH: dezelfde velden (optioneel) en `role` (`pending`, `municipality`, `admin`).
+
+POST geeft niet de user terug, maar `redirect`: de URL van de loginpagina.
+Bij verwijderen van een user worden ook de claims van die user verwijderd.
 
 Fouten: `404` bestaat niet, `422` validatie mislukt.
 
@@ -119,10 +143,67 @@ Fouten: `404` bestaat niet, `422` validatie mislukt.
 
 | Methode | URL | Doel |
 |---|---|---|
-| POST | `/login` | inloggen (staat in `web.php`, niet onder `/api`) |
+| POST | `/api/client-tags` | tag koppelen aan een client |
 
-Body: `email`, `password`, optioneel `remember`. Stuur `X-CSRF-TOKEN` mee.
-Antwoord: `200` met `{ "redirect": "..." }`, of `422` bij foute gegevens.
+Body: `client_id` (verplicht), `tag_id` (verplicht). Beide moeten bestaan.
+Bestaande tags blijven staan, dubbele koppelingen worden genegeerd.
+Er is nog geen endpoint om deze tags op te halen of te ontkoppelen.
+
+Bij succes: `201` met `client_id` en `tag_id`.
+
+Fouten: `422` validatie mislukt (client of tag bestaat niet).
+
+## Contractors
+
+| Methode | URL | Doel |
+|---|---|---|
+| GET | `/api/contractors` | alle contractors |
+| GET | `/api/contractors/{id}` | één contractor |
+| POST | `/api/contractors` | nieuwe contractor |
+| PATCH | `/api/contractors/{id}` | contractor wijzigen |
+| DELETE | `/api/contractors/{id}` | contractor verwijderen |
+
+Body voor POST/PATCH: `name` (verplicht bij POST, max 150), `description`, `website` (max 255),
+`email` (uniek, max 255), `phone` (uniek, max 30), `address` (max 255), `city` (max 100).
+
+Bij verwijderen van een contractor worden ook de contactpersonen verwijderd.
+De claims blijven bestaan, maar hun `contractor_id` wordt leeg.
+
+Fouten: `404` bestaat niet, `422` validatie mislukt.
+
+## Contractor tags
+
+| Methode | URL | Doel |
+|---|---|---|
+| POST | `/api/contractor-tags` | tag koppelen aan een contractor |
+
+Body: `contractor_id` (verplicht), `tag_id` (verplicht). Beide moeten bestaan.
+Bestaande tags blijven staan, dubbele koppelingen worden genegeerd.
+Er is nog geen endpoint om deze tags op te halen of te ontkoppelen.
+
+Bij succes: `201` met `contractor_id` en `tag_id`.
+
+Fouten: `422` validatie mislukt (contractor of tag bestaat niet).
+
+## Contact persons
+
+| Methode | URL | Doel |
+|---|---|---|
+| GET | `/api/contact-persons` | alle contactpersonen |
+| GET | `/api/contact-persons/{id}` | één contactpersoon |
+| POST | `/api/contact-persons` | nieuwe contactpersoon (geeft nu `500`, zie bekende bug) |
+| PATCH | `/api/contact-persons/{id}` | contactpersoon wijzigen |
+| DELETE | `/api/contact-persons/{id}` | contactpersoon verwijderen |
+
+Body voor POST/PATCH: `first_name` en `last_name` (verplicht bij POST, max 100), `job_title` (max 100),
+`email` (uniek, max 255), `phone` (uniek, max 30), `client_id`, `contractor_id`.
+
+Regels:
+- Een contactpersoon hoort bij precies één client of één contractor, nooit bij allebei.
+- Wil je wisselen met PATCH, maak dan de oude koppeling leeg. Bijvoorbeeld: `client_id: null` en `contractor_id: 3`.
+- Bij verwijderen blijven de assignments bestaan, maar hun `contact_person_id` wordt leeg.
+
+Fouten: `404` bestaat niet, `422` validatie mislukt.
 
 ## Nog te doen
 

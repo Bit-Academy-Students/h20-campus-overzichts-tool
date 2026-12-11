@@ -11,6 +11,21 @@ use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
+    // PATCH /api/profile - update the signed-in user's own profile.
+    public function updateProfile(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $data = $request->validate([
+            'first_name' => ['required', 'string', 'max:100'],
+            'last_name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+        ]);
+
+        $user->update($data);
+
+        return response()->json(['message' => 'Settings saved.', 'user' => $user]);
+    }
+
     // GET /api/users - lijst van alle users.
     public function index(): JsonResponse
     {

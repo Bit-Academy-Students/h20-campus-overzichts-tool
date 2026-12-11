@@ -1,5 +1,7 @@
 <?php
 
+// Contractors API, zie docs/endpoints.md
+
 namespace App\Http\Controllers;
 
 use App\Models\Contractor;
@@ -9,13 +11,13 @@ use Illuminate\Validation\Rule;
 
 class ContractorController extends Controller
 {
-    // display alle Contractors
+    // GET /api/contractors - lijst van alle contractors
     public function index()
     {
         return response()->json(Contractor::all());
     }
 
-    // nieuwe contractor
+    // POST /api/contractors - nieuwe contractor aanmaken
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -33,13 +35,13 @@ class ContractorController extends Controller
         return response()->json($contractor, 201);
     }
 
-    // specifieke contractor
+    // GET /api/contractors/{id} - één contractor
     public function show(Contractor $contractor): JsonResponse
     {
         return response()->json($contractor);
     }
 
-    // edit contractor
+    // PUT/PATCH /api/contractors/{id} - contractor wijzigen
     public function update(Request $request, Contractor $contractor): JsonResponse
     {
         $data = $request->validate([
@@ -57,7 +59,7 @@ class ContractorController extends Controller
         return response()->json($contractor);
     }
 
-    // delete contractor
+    // DELETE /api/contractors/{id} - contractor verwijderen
     public function destroy(Contractor $contractor)
     {
         $contractor->delete();

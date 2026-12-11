@@ -24,6 +24,7 @@ Route::middleware(['web', 'throttle:5,1'])->group(function () {
 
 // Alleen voor ingelogde gebruikers
 Route::middleware(['web', 'auth', 'role:municipality,admin'])->group(function () {
+    Route::patch('profile', [UserController::class, 'updateProfile']);
     Route::apiResource('assignments', AssignmentController::class);
     Route::apiResource('assignment-claims', AssignmentClaimController::class);
     Route::apiResource('assignments.tags', AssignmentTagController::class)->only(['index', 'store', 'destroy']);
