@@ -6,19 +6,29 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        //
+        if (Schema::hasTable('clients')) {
+            return;
+        }
+
+        Schema::create('clients', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('name', 150);
+            $table->text('description')->nullable();
+            $table->string('website')->nullable();
+            $table->string('email')->nullable();
+            $table->string('phone', 30)->nullable();
+            $table->string('address')->nullable();
+            $table->string('city', 100)->nullable();
+            $table->timestamp('created_at')->useCurrent();
+        });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        //
+        if (! Schema::hasTable('assignments')) {
+            Schema::dropIfExists('clients');
+        }
     }
 };
