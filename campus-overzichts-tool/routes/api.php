@@ -12,6 +12,7 @@ use App\Http\Controllers\KeywordController;
 use App\Http\Controllers\SourceController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\UserFavoriteController;
 use Illuminate\Support\Facades\Route;
 
 // Alle routes krijgen automatisch het prefix /api
@@ -28,6 +29,7 @@ Route::middleware(['web', 'auth', 'role:municipality,admin'])->group(function ()
     Route::apiResource('assignments', AssignmentController::class);
     Route::apiResource('assignment-claims', AssignmentClaimController::class);
     Route::apiResource('assignments.tags', AssignmentTagController::class)->only(['index', 'store', 'destroy']);
+    Route::apiResource('users.favorites', UserFavoriteController::class)->only(['index', 'store', 'destroy'])->parameters(['favorites' => 'assignment']);
     Route::apiResource('clients', ClientController::class);
     Route::apiResource('client-tags', ClientTagController::class)->only('store');
     Route::apiResource('contact-persons', ContactPersonController::class);

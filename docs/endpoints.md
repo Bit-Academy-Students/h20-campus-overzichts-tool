@@ -94,6 +94,19 @@ dubbele koppelingen worden genegeerd. Wil je alle tags in één keer vervangen, 
 
 Fouten: `404` assignment/tag bestaat niet of tag is niet gekoppeld, `422` validatie mislukt.
 
+## Favorieten
+
+| Methode | URL | Doel |
+|---|---|---|
+| GET | `/api/users/{id}/favorites` | favoriete assignments van een user |
+| POST | `/api/users/{id}/favorites` | assignment als favoriet markeren |
+| DELETE | `/api/users/{id}/favorites/{assignment_id}` | favoriet verwijderen |
+
+Body voor POST: `assignment_id` (verplicht). Geeft `201` bij een nieuwe favoriet en `200` als hij al
+favoriet was; in beide gevallen krijg je de bijgewerkte lijst terug.
+
+Fouten: `404` user/assignment bestaat niet of is geen favoriet, `422` validatie mislukt.
+
 ## Tags
 
 | Methode | URL | Doel |
