@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Assignment_Favorites;
+use App\Models\AssignmentFavorite;
 use Illuminate\Http\Request;
 
 class AssignmentFavoritesController extends Controller
@@ -10,7 +10,7 @@ class AssignmentFavoritesController extends Controller
     //laat alle favorites zien
     public function index()
     {
-        return response()->json(Client::all());
+        return response()->json(AssignmentFavorite::all());
     }
 
     /**
@@ -23,7 +23,7 @@ class AssignmentFavoritesController extends Controller
             'assignment_id' => ['integer', 'required', 'max:20'],
         ]);
 
-        $favorite = Favorite::create($data);
+        $favorite = AssignmentFavorite::create($data);
 
         return response()->json($favorite, 201);
     }
@@ -31,7 +31,7 @@ class AssignmentFavoritesController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Assignment_Favorites $assignment_Favorites)
+    public function show(AssignmentFavorite $assignmentFavorite)
     {
         //
     }
@@ -39,7 +39,7 @@ class AssignmentFavoritesController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Assignment_Favorites $assignment_Favorites)
+    public function edit(AssignmentFavorite $assignmentFavorite)
     {
         //
     }
@@ -47,7 +47,7 @@ class AssignmentFavoritesController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Assignment_Favorites $assignment_Favorites)
+    public function update(Request $request, AssignmentFavorite $assignmentFavorite)
     {
         //
     }
@@ -55,7 +55,7 @@ class AssignmentFavoritesController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Assignment_Favorites $assignment_Favorites)
+    public function destroy(AssignmentFavorite $assignmentFavorite)
     {
         //
     }
