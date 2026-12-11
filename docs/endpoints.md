@@ -94,25 +94,52 @@ dubbele koppelingen worden genegeerd. Wil je alle tags in één keer vervangen, 
 
 Fouten: `404` assignment/tag bestaat niet of tag is niet gekoppeld, `422` validatie mislukt.
 
-## Clients
+## Tags
 
 | Methode | URL | Doel |
 |---|---|---|
-| GET | `/api/clients` | alle clients |
-| GET | `/api/clients/{id}` | één client |
-| POST | `/api/clients` | nieuwe client |
-| PATCH | `/api/clients/{id}` | client wijzigen |
-| DELETE | `/api/clients/{id}` | client verwijderen |
+| GET | `/api/tags` | alle tags (op naam gesorteerd) |
+| GET | `/api/tags/{id}` | één tag |
+| POST | `/api/tags` | tag aanmaken |
+| PATCH | `/api/tags/{id}` | tag wijzigen |
+| DELETE | `/api/tags/{id}` | tag verwijderen (wordt ook losgekoppeld van assignments, clients en contractors) |
 
-Body voor POST/PATCH: `name` (verplicht bij POST, max 150), `description`, `website` (max 255),
-`email` (uniek, max 255), `phone` (uniek, max 30), `address` (max 255), `city` (max 100).
-
-Bij verwijderen van een client worden ook de contactpersonen verwijderd.
-De assignments blijven bestaan, maar hun `client_id` wordt leeg.
+Body voor POST/PATCH: `name` (verplicht, uniek, max 50 tekens).
 
 Fouten: `404` bestaat niet, `422` validatie mislukt.
 
-## Client tags
+## Keywords
+
+| Methode | URL | Doel |
+|---|---|---|
+| GET | `/api/keywords` | alle keywords (alfabetisch) |
+| GET | `/api/keywords/{id}` | één keyword |
+| POST | `/api/keywords` | keyword aanmaken |
+| PATCH | `/api/keywords/{id}` | keyword wijzigen |
+| DELETE | `/api/keywords/{id}` | keyword verwijderen |
+
+Body voor POST/PATCH: `word` (verplicht, uniek, max 50 tekens).
+
+Fouten: `404` bestaat niet, `422` validatie mislukt.
+
+## Sources
+
+| Methode | URL | Doel |
+|---|---|---|
+| GET | `/api/sources` | alle sources (op naam gesorteerd) |
+| GET | `/api/sources/{id}` | één source |
+| POST | `/api/sources` | source aanmaken |
+| PATCH | `/api/sources/{id}` | source wijzigen of (de)activeren |
+| DELETE | `/api/sources/{id}` | source verwijderen |
+
+Query-parameter voor `GET /api/sources`: `active` (`1` of `0`).
+
+Body voor POST/PATCH: `name` (verplicht bij POST, max 100 tekens), `url` (verplicht bij POST,
+geldige URL, uniek, max 500 tekens), `active` (boolean, standaard `true`).
+
+Fouten: `404` bestaat niet, `422` validatie mislukt.
+
+## Login
 
 | Methode | URL | Doel |
 |---|---|---|
@@ -180,4 +207,4 @@ Fouten: `404` bestaat niet, `422` validatie mislukt.
 
 ## Nog te doen
 
-Voor Keywords, Sources en Tags bestaan alleen lege controllers. Ze hebben nog geen routes.
+Client, ClientTag, ContactPerson, Contractor, ContractorTag.

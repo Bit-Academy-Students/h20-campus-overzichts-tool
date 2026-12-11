@@ -1,67 +1,55 @@
 <?php
 
-// Nog niet gebouwd: geen routes en lege methodes, zie docs/endpoints.md
-
+// Tags API, zie docs/endpoints.md
 namespace App\Http\Controllers;
 
 use App\Models\Tag;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TagController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    // GET /api/tags - alle tags, op naam gesorteerd
+    public function index(): JsonResponse
     {
-        //
+        return response()->json(Tag::orderBy('name')->get());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    // POST /api/tags - tag aanmaken
+    public function store(Request $request): JsonResponse
     {
-        //
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:50', Rule::unique('tags', 'name')],
+        ]);
+
+        return response()->json(Tag::create($data), 201);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    // GET /api/tags/{id} - één tag
+    public function show(Tag $tag): JsonResponse
     {
-        //
+        return response()->json($tag);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Tag $tag)
+    // PATCH /api/tags/{id} - tag wijzigen
+    public function update(Request $request, Tag $tag): JsonResponse
     {
-        //
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:50', Rule::unique('tags', 'name')->ignore($tag->id)],
+        ]);
+
+        $tag->update($data);
+
+        return response()->json($tag);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Tag $tag)
+    // DELETE /api/tags/{id} - tag verwijderen
+    // koppelingen in assignment_tags, client_tags en contractor_tags gaan mee weg (cascade)
+    public function destroy(Tag $tag): JsonResponse
     {
-        //
-    }
+        $tag->delete();
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Tag $tag)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Tag $tag)
-    {
-        //
+        return response()->json(null, 204);
     }
 }

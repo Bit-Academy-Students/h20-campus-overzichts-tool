@@ -8,6 +8,9 @@ use App\Http\Controllers\ClientTagController;
 use App\Http\Controllers\ContactPersonController;
 use App\Http\Controllers\ContractorController;
 use App\Http\Controllers\ContractorTagController;
+use App\Http\Controllers\KeywordController;
+use App\Http\Controllers\SourceController;
+use App\Http\Controllers\TagController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +33,9 @@ Route::middleware(['web', 'auth', 'role:municipality,admin'])->group(function ()
     Route::apiResource('contact-persons', ContactPersonController::class);
     Route::apiResource('contractors', ContractorController::class);
     Route::apiResource('contractor-tags', ContractorTagController::class)->only('store');
+    Route::apiResource('tags', TagController::class);
+    Route::apiResource('keywords', KeywordController::class);
+    Route::apiResource('sources', SourceController::class);
 });
 
 // alleen voor admins
