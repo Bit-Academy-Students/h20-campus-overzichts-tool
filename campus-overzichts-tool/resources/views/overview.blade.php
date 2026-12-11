@@ -10,6 +10,6 @@
     ])
 </head>
 <body>
-    <x-navbar />
+    
 </body>
 </html>

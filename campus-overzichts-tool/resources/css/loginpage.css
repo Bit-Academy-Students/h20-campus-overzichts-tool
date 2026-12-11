@@ -1,3 +1,18 @@
+@font-face {
+    font-family: Nudista;
+    src: url(../css/fonts/nudistatrial-black.otf);
+}
+
+@font-face {
+    font-family: NudistaBold;
+    src: url(../css/fonts/NudistaTRIAL-Bold-BF676cb83c359eb.otf);
+}
+
+@font-face {
+    font-family: NudistaMedium;
+    src: url(../css/fonts/NudistaTRIAL-Medium-BF676cb83c618f4.otf);
+}
+
 html {
     margin: 0;
     padding: 0;
@@ -5,7 +20,7 @@ html {
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: Nudista;
     color: white;
     display: flex;
     flex-direction: row;
@@ -70,6 +85,7 @@ body {
     background-color: white;
     border-radius: 10px;
     margin-right: 10px;
+    border: #E53362 solid 3px;
 }
 
 .socialbtn > img {
@@ -157,4 +173,12 @@ img#techCampus {
     color: red;
     text-decoration: underline;
     margin: 1px;
+}
+
+label {
+    font-family: NudistaBold;
+}
+
+p {
+    font-family: NudistaMedium;
 }

@@ -1,5 +1,7 @@
 <?php
 
+// Nog niet gebouwd: geen routes en lege methodes, zie docs/endpoints.md
+
 namespace App\Http\Controllers;
 
 use App\Models\Keyword;

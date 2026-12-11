@@ -1,5 +1,7 @@
 <?php
 
+// Contact persons API, zie docs/endpoints.md
+
 namespace App\Http\Controllers;
 
 use App\Models\ContactPerson;
@@ -10,13 +12,13 @@ use Illuminate\Validation\ValidationException;
 
 class ContactPersonController extends Controller
 {
-    // display alle contactpersons
+    // GET /api/contact-persons - lijst van alle contactpersonen
     public function index(): JsonResponse
     {
         return response()->json(ContactPerson::all());
     }
 
-    // nieuwe contactperson
+    // POST /api/contact-persons - nieuwe contactpersoon aanmaken
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -40,13 +42,13 @@ class ContactPersonController extends Controller
         return response()->json($contactPerson, 201);
     }
 
-    // show contactperson
+    // GET /api/contact-persons/{id} - één contactpersoon
     public function show(ContactPerson $contactPerson): JsonResponse
     {
         return response()->json($contactPerson);
     }
 
-    // edit contactperson
+    // PUT/PATCH /api/contact-persons/{id} - contactpersoon wijzigen
     public function update(Request $request, ContactPerson $contactPerson): JsonResponse
     {
         $data = $request->validate([
@@ -73,7 +75,7 @@ class ContactPersonController extends Controller
         return response()->json($contactPerson);
     }
 
-    // delete contactperson
+    // DELETE /api/contact-persons/{id} - contactpersoon verwijderen
     public function destroy(ContactPerson $contactPerson): JsonResponse
     {
         $contactPerson->delete();
