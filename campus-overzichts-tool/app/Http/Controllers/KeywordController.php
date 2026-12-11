@@ -1,65 +1,54 @@
 <?php
 
+// Keywords API, zie docs/endpoints.md
 namespace App\Http\Controllers;
 
 use App\Models\Keyword;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class KeywordController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    // GET /api/keywords - alle keywords, alfabetisch
+    public function index(): JsonResponse
     {
-        //
+        return response()->json(Keyword::orderBy('word')->get());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    // POST /api/keywords - keyword aanmaken
+    public function store(Request $request): JsonResponse
     {
-        //
+        $data = $request->validate([
+            'word' => ['required', 'string', 'max:50', Rule::unique('keywords', 'word')],
+        ]);
+
+        return response()->json(Keyword::create($data), 201);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    // GET /api/keywords/{id} - één keyword
+    public function show(Keyword $keyword): JsonResponse
     {
-        //
+        return response()->json($keyword);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Keyword $keyword)
+    // PATCH /api/keywords/{id} - keyword wijzigen
+    public function update(Request $request, Keyword $keyword): JsonResponse
     {
-        //
+        $data = $request->validate([
+            'word' => ['required', 'string', 'max:50', Rule::unique('keywords', 'word')->ignore($keyword->id)],
+        ]);
+
+        $keyword->update($data);
+
+        return response()->json($keyword);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Keyword $keyword)
+    // DELETE /api/keywords/{id} - keyword verwijderen
+    public function destroy(Keyword $keyword): JsonResponse
     {
-        //
-    }
+        $keyword->delete();
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Keyword $keyword)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Keyword $keyword)
-    {
-        //
+        return response()->json(null, 204);
     }
 }

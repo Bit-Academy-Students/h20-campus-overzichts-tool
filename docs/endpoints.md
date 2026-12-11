@@ -70,6 +70,51 @@ dubbele koppelingen worden genegeerd. Wil je alle tags in één keer vervangen, 
 
 Fouten: `404` assignment/tag bestaat niet of tag is niet gekoppeld, `422` validatie mislukt.
 
+## Tags
+
+| Methode | URL | Doel |
+|---|---|---|
+| GET | `/api/tags` | alle tags (op naam gesorteerd) |
+| GET | `/api/tags/{id}` | één tag |
+| POST | `/api/tags` | tag aanmaken |
+| PATCH | `/api/tags/{id}` | tag wijzigen |
+| DELETE | `/api/tags/{id}` | tag verwijderen (wordt ook losgekoppeld van assignments, clients en contractors) |
+
+Body voor POST/PATCH: `name` (verplicht, uniek, max 50 tekens).
+
+Fouten: `404` bestaat niet, `422` validatie mislukt.
+
+## Keywords
+
+| Methode | URL | Doel |
+|---|---|---|
+| GET | `/api/keywords` | alle keywords (alfabetisch) |
+| GET | `/api/keywords/{id}` | één keyword |
+| POST | `/api/keywords` | keyword aanmaken |
+| PATCH | `/api/keywords/{id}` | keyword wijzigen |
+| DELETE | `/api/keywords/{id}` | keyword verwijderen |
+
+Body voor POST/PATCH: `word` (verplicht, uniek, max 50 tekens).
+
+Fouten: `404` bestaat niet, `422` validatie mislukt.
+
+## Sources
+
+| Methode | URL | Doel |
+|---|---|---|
+| GET | `/api/sources` | alle sources (op naam gesorteerd) |
+| GET | `/api/sources/{id}` | één source |
+| POST | `/api/sources` | source aanmaken |
+| PATCH | `/api/sources/{id}` | source wijzigen of (de)activeren |
+| DELETE | `/api/sources/{id}` | source verwijderen |
+
+Query-parameter voor `GET /api/sources`: `active` (`1` of `0`).
+
+Body voor POST/PATCH: `name` (verplicht bij POST, max 100 tekens), `url` (verplicht bij POST,
+geldige URL, uniek, max 500 tekens), `active` (boolean, standaard `true`).
+
+Fouten: `404` bestaat niet, `422` validatie mislukt.
+
 ## Login
 
 | Methode | URL | Doel |
@@ -81,4 +126,4 @@ Antwoord: `200` met `{ "redirect": "..." }`, of `422` bij foute gegevens.
 
 ## Nog te doen
 
-Client, ClientTag, ContactPerson, Contractor, ContractorTag, Keywords, Sources, Tags.
+Client, ClientTag, ContactPerson, Contractor, ContractorTag.
