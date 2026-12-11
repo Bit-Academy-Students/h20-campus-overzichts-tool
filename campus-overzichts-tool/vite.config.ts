@@ -15,6 +15,8 @@ export default defineConfig({
                 'resources/js/lib/homepage.js',
                 'resources/css/components/navbar.css',
                 'resources/js/lib/navbar.js',
+                'resources/css/create.css',
+                'resources/js/lib/create.js',
             ],
             refresh: true,
             fonts: [
