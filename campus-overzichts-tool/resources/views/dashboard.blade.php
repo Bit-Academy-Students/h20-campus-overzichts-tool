@@ -28,7 +28,7 @@
             <div id="articlelist"></div>
             <div id="welcome">
                 <p id="welcomemessage">Welkom Terug!</p>
-                <p id="username">Gebruiker</p>
+                <p id="username">{{ auth()->user()->first_name }}</p>
             </div>
         </div>
         <div id="display">
