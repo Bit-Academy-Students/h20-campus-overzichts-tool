@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AssignmentClaimController;
 use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\AssignmentFavoritesController;
 use App\Http\Controllers\AssignmentTagController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ClientTagController;
@@ -28,6 +29,10 @@ Route::middleware(['web', 'auth', 'role:municipality,admin'])->group(function ()
     Route::apiResource('assignments', AssignmentController::class);
     Route::apiResource('assignment-claims', AssignmentClaimController::class);
     Route::apiResource('assignments.tags', AssignmentTagController::class)->only(['index', 'store', 'destroy']);
+    Route::get('assignment-favorites', [AssignmentFavoritesController::class, 'index'])->name('assignment-favorites.index');
+    Route::post('assignment-favorites', [AssignmentFavoritesController::class, 'store'])->name('assignment-favorites.store');
+    Route::delete('assignment-favorites/{user}/{assignment}', [AssignmentFavoritesController::class, 'destroy'])
+        ->name('assignment-favorites.destroy');
     Route::apiResource('clients', ClientController::class);
     Route::apiResource('client-tags', ClientTagController::class)->only('store');
     Route::apiResource('contact-persons', ContactPersonController::class);
