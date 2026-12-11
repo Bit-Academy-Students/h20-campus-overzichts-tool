@@ -1,4 +1,4 @@
-document.getElementById("accountBtn")?.addEventListener("click", dropDownMenu);
+﻿document.getElementById("accountBtn")?.addEventListener("click", dropDownMenu);
 
 let isDropDownActive = false;
 
@@ -75,7 +75,7 @@ function initSettings() {
 
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        message.textContent = "Saving…";
+        message.textContent = "Opslaan...";
         message.classList.remove("is-error");
 
         try {
@@ -95,9 +95,9 @@ function initSettings() {
             const result = await response.json();
             if (!response.ok) {
                 const errors = Object.values(result.errors ?? {}).flat();
-                throw new Error(errors[0] ?? result.message ?? "Settings could not be saved.");
+                throw new Error(errors[0] ?? result.message ?? "Instellingen konden niet worden opgeslagen.");
             }
-            message.textContent = "Settings saved.";
+            message.textContent = "Instellingen opgeslagen.";
         } catch (error) {
             message.textContent = error.message;
             message.classList.add("is-error");

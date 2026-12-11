@@ -18,6 +18,7 @@ Route::middleware(['auth', 'role:municipality,admin'])->group(function () {
     Route::get('/dashboard', fn() => view('dashboard'))->name('dashboard');
     Route::get('/map', fn() => view('waterlandmap'))->name('waterlandmap');
     Route::get('/overview', fn() => view('overview'))->name('overview');
+    Route::get('/articles/create', fn() => view('create'))->name('articles.create');
 });
 
 route::middleware(['auth', 'role:admin'])->group(function(){

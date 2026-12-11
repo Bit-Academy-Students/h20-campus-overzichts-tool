@@ -23,6 +23,10 @@ body {
     margin: 0;
 }
 
+p {
+    font-family: NudistaMedium;
+}
+
 #rowlayout {
     display: flex;
     flex-direction: row;
