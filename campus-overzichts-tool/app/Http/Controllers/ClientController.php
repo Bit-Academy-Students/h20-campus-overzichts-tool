@@ -1,5 +1,7 @@
 <?php
 
+// Clients API, zie docs/endpoints.md
+
 namespace App\Http\Controllers;
 
 use App\Models\Client;
@@ -9,13 +11,13 @@ use Illuminate\Validation\Rule;
 
 class ClientController extends Controller
 {
-    // lijst van alle Clients
+    // GET /api/clients - lijst van alle clients
     public function index()
     {
         return response()->json(Client::all());
     }
 
-    // nieuwe Client aanmaken
+    // POST /api/clients - nieuwe client aanmaken
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -33,13 +35,13 @@ class ClientController extends Controller
         return response()->json($client, 201);
     }
 
-    // laat 1 specifieke client zien
+    // GET /api/clients/{id} - één client
     public function show(Client $client): JsonResponse
     {
         return response()->json($client);
     }
 
-    // edit een client
+    // PUT/PATCH /api/clients/{id} - client wijzigen
     public function update(Request $request, Client $client): JsonResponse
     {
         $data = $request->validate([
@@ -57,7 +59,7 @@ class ClientController extends Controller
         return response()->json($client);
     }
 
-    // delete een client
+    // DELETE /api/clients/{id} - client verwijderen
     public function destroy(Client $client): JsonResponse
     {
         $client->delete();

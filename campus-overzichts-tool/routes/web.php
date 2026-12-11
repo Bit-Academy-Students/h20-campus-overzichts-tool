@@ -19,3 +19,7 @@ Route::middleware(['auth', 'role:municipality,admin'])->group(function () {
     Route::get('/map', fn() => view('waterlandmap'))->name('waterlandmap');
     Route::get('/overview', fn() => view('overview'))->name('overview');
 });
+
+route::middleware(['auth', 'role:admin'])->group(function(){
+    Route::get('/adminpanel', fn() => view('adminpanel'))->name('adminpanel');
+});

@@ -2,61 +2,46 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Assignment;
 use App\Models\AssignmentFavorite;
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class AssignmentFavoritesController extends Controller
 {
-    //laat alle favorites zien
-    public function index()
+    public function index(Request $request): JsonResponse
     {
-        return response()->json(AssignmentFavorite::all());
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        $data = $request->validate([
-            'user_id' => ['integer', 'required', 'max:20'],
-            'assignment_id' => ['integer', 'required', 'max:20'],
+        $filters = $request->validate([
+            'user_id' => ['sometimes', 'integer', 'exists:users,id'],
+            'assignment_id' => ['sometimes', 'integer', 'exists:assignments,id'],
         ]);
 
-        $favorite = AssignmentFavorite::create($data);
+        $favorites = AssignmentFavorite::with(['user', 'assignment'])
+            ->where($filters)
+            ->get();
 
-        return response()->json($favorite, 201);
+        return response()->json($favorites);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(AssignmentFavorite $assignmentFavorite)
+    public function store(Request $request): JsonResponse
     {
-        //
+        $data = $request->validate([
+            'user_id' => ['required', 'integer', 'exists:users,id'],
+            'assignment_id' => ['required', 'integer', 'exists:assignments,id'],
+        ]);
+
+        $user = User::query()->whereKey($data['user_id'])->firstOrFail();
+        $alreadyFavorited = $user->favorites()->whereKey($data['assignment_id'])->exists();
+        $user->favorites()->syncWithoutDetaching([$data['assignment_id']]);
+
+        return response()->json($data, $alreadyFavorited ? 200 : 201);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(AssignmentFavorite $assignmentFavorite)
+    public function destroy(User $user, Assignment $assignment): JsonResponse
     {
-        //
-    }
+        abort_if($user->favorites()->detach($assignment->id) === 0, 404);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, AssignmentFavorite $assignmentFavorite)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(AssignmentFavorite $assignmentFavorite)
-    {
-        //
+        return response()->json(null, 204);
     }
 }
