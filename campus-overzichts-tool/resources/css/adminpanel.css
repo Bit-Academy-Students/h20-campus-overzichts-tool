@@ -1,0 +1,338 @@
+@font-face {
+    font-family: Nudista;
+    src: url(../css/fonts/nudistatrial-black.otf);
+}
+
+@font-face {
+    font-family: NudistaBold;
+    src: url(../css/fonts/NudistaTRIAL-Bold-BF676cb83c359eb.otf);
+}
+
+@font-face {
+    font-family: NudistaMedium;
+    src: url(../css/fonts/NudistaTRIAL-Medium-BF676cb83c618f4.otf);
+}
+
+html {
+    font-family: Nudista;
+    scrollbar-width: none;
+}
+
+input,
+select,
+textarea,
+button {
+    font-family: NudistaMedium;
+}
+
+body {
+    padding: 0;
+    margin: 0;
+}
+
+#display {
+    display: flex;
+    width: 100%;
+    height: 89.1vh;
+    background-color: black;
+}
+
+#verticalDisplay {
+    height: 100%;
+    width: 75%;
+    flex: 0 0 75%;
+    border-right: solid 1px gray;
+}
+
+#articleManage {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+    box-sizing: border-box;
+    width: 25%;
+    min-width: 0;
+    height: 100%;
+    padding: 8px 12px 12px;
+    background-color: rgb(48, 48, 48);
+    color: white;
+}
+
+#articleBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+}
+
+#articleBarTitle {
+    margin: 0;
+    white-space: nowrap;
+}
+
+#articleSearch {
+    box-sizing: border-box;
+    width: 58%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #888;
+    border-radius: 3px;
+    background-color: rgb(72, 72, 72);
+    color: white;
+}
+
+#articleSearch::placeholder {
+    color: #ccc;
+}
+
+#articleList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    border: solid 1px gray;
+    border-radius: 5px;
+    background-color: rgb(72, 72, 72);
+    padding: 8px 0;
+    scrollbar-width: none;
+}
+
+.articleAdminCard {
+    box-sizing: border-box;
+    width: 96%;
+    padding: 10px;
+    border: solid 1px gray;
+    border-radius: 5px;
+    background-color: black;
+    color: white;
+}
+
+.articleAdminCard > summary {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.articleAdminForm {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 10px;
+}
+
+.articleAdminCard label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.articleAdminCard input,
+.articleAdminCard select {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 6px;
+    scrollbar-width: none;
+}
+
+.articleAdminCard select {
+    min-height: 90px;
+}
+
+.articleAdminCard p {
+    margin: 0;
+}
+
+.articleAdminActions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.articleAdminActions button {
+    cursor: pointer;
+    padding: 6px 8px;
+}
+
+.articleAdminActions .articleSaveButton {
+    border: 1px solid #E76762;
+    border-radius: 3px;
+    color: white;
+    background-color: #E53362;
+    transition: all 0.5s ease;
+}
+
+.articleAdminActions .articleSaveButton:hover {
+    background-color: #702183;
+    font-weight: bold;
+    border-color: purple;
+}
+
+@media (max-width: 900px) {
+    #display {
+        height: auto;
+        min-height: 89.1vh;
+        flex-direction: column;
+    }
+
+    #verticalDisplay,
+    #articleManage {
+        width: 100%;
+        flex-basis: auto;
+    }
+
+    #verticalDisplay {
+        min-height: 80vh;
+    }
+
+    #articleManage {
+        min-height: 60vh;
+    }
+}
+
+#companyManage {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 50%;
+    padding: 8px 12px 12px;
+    border-bottom: 0.5px solid gray;
+    background-color: rgb(48, 48, 48);
+    position: relative;
+}
+
+#userManage {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 50%;
+    padding: 8px 12px 12px;
+    border-bottom: 0.5px solid gray;
+    background-color: rgb(48, 48, 48);
+    position: relative;
+}
+
+#userList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: solid 1px gray;
+    background-color: rgb(72, 72, 72);
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+
+#userBar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    width: 100%;
+    min-height: 44px;
+}
+
+#companyList {
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: solid 1px gray;
+    background-color: rgb(72, 72, 72);
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+
+#userBarSort, #companyBarSort {
+    border: 1px #E76762 solid;
+    border-radius: 3px;
+    color: white;
+    padding: 8px 5px 8px 5px;
+    background-color: #E53362;
+    transition: all 0.5s ease;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+#userBarSort {
+    width: 150px;
+}
+
+#userBarSort:hover, #companyBarSort:hover {
+    background-color: #702183;
+    font-weight: bold;
+    border: 1px purple solid;
+}
+
+.userCard {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 12px;
+    box-sizing: border-box;
+    border: solid 1px gray;
+    background-color: black;
+    width: 99%;
+    padding: 12px 16px;
+    color: white;
+    border-radius: 5px;
+}
+
+#userList > .userCard:first-child {
+    margin-top: 8px;
+}
+
+#userList > .userCard:last-child {
+    margin-bottom: 8px;
+}
+
+.userCard > p {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.userCard > details[open] {
+    flex: 0 0 100%;
+}
+
+.userCard > details:not([open]) {
+    margin-left: auto;
+}
+
+.userCard > details > summary {
+    cursor: pointer;
+}
+
+.userCard > details > button {
+    margin: 8px 8px 0 0;
+}
+
+.approveButton {
+    background-color: #E53362;
+    border-radius: 5px;
+    border: solid 1px #E76762;
+    color: white;
+    padding: 5px 8px 5px 8px;
+    cursor: pointer;
+} 
+
+.denyButton {
+    background-color: gray;
+    border-radius: 5px;
+    border: solid 1px darkgray;
+    color: white;
+    padding: 5px 8px 5px 8px;
+    cursor: pointer;
+}

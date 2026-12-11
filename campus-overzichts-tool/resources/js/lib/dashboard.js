@@ -10,22 +10,33 @@ document.getElementById("articlesort").addEventListener("click", () => {
     setArticleSort();
 });
 
+document.getElementById("openAssignMenu").addEventListener("click", () => {
+    const display = document.getElementById("display");
+    const button = document.getElementById("openAssignMenu");
+    const isOpen = display.classList.toggle("assign-menu-open");
+
+    button.setAttribute("aria-expanded", String(isOpen));
+    button.textContent = isOpen ? "Close Assignment" : "Assignment";
+    document.getElementById("assignMenuContent").setAttribute("aria-hidden", String(!isOpen));
+});
+
 async function searchArticles(search = "", sortByName = true) {
-    //const res = await fetch("");
-    //const data = res.json();
-
-    const data = [{ title: "TESTTESTTEST", tags: ["Test", "Test", "Test"] }];
-
+    const res = await fetch("/api/assignments");
+    const response  = await res.json();
+    const data = response.data;
+    
     const maindiv = document.getElementById("articlelist");
     maindiv.innerHTML = "";
     const filteredData = data.filter((article) => {
-        if (sortByName) {
-            return article.title.toLowerCase().includes(search.toLowerCase());
-        }
+        const tagNames = (article.tags ?? []).map((tag) =>
+            typeof tag === "string" ? tag : tag.name
+        ).filter(Boolean);
 
-        return article.tags.some((tag) => tag.toLowerCase().includes(search.toLowerCase()));
+        if (sortByName) {
+            return (article.title ?? "").toLowerCase().includes(search.toLowerCase());
+        }
+        return tagNames.some((tag) => tag.toLowerCase().includes(search.toLowerCase()));
     });
-    console.log(filteredData);
     
     for (let i = 0; i < filteredData.length; i++) {
         const article = filteredData[i];
@@ -39,15 +50,29 @@ async function searchArticles(search = "", sortByName = true) {
         const favButton = document.createElement("input");
 
         articleDiv.setAttribute("class", "articleDiv");
+
+        articleDiv.addEventListener("click", () => {
+            document.querySelectorAll(".articleDiv.selected").forEach((selectedArticle) => {
+                selectedArticle.classList.remove("selected");
+            });
+            articleDiv.classList.add("selected");
+            displayContent(filteredData[i]);
+        });
+
         titleContainer.setAttribute("class", "titleContainer")
         favContainer.setAttribute("class", "favContainer");
         tagsContainer.setAttribute("class", "tagsContainer")
         title.setAttribute("class", "articleTitle");
-        title.textContent = article.title;
+        title.textContent = article.title ?? "";
         tagslabel.setAttribute("class", "tagslabel");
-        tagslabel.textContent = "Tags:";
+        tagslabel.textContent = "Tags: ";
         tags.setAttribute("class", "articleTags");
-        tags.textContent = article.tags.join(", ");
+
+        const tagNames = (article.tags ?? []).map((tag) =>
+            typeof tag === "string" ? tag : tag.name
+        ).filter(Boolean);
+        tags.textContent = tagNames.join(", ");
+        
         favButton.setAttribute("class", "favButton");
         favButton.setAttribute("type", "checkbox");
 
@@ -70,15 +95,25 @@ async function searchArticles(search = "", sortByName = true) {
     }
 }
 
-//async function searchCompanies() {
-//    const res = await fetch("");
-//    const data = res.json();
-//
-//}
+async function searchCompanies() {
+    const res = await fetch("");
+    const data = res.json();
+    console.log(data)
+    
+}
 
-//function displayContent() {
-//
-//}
+function displayContent(article) {
+    const maindiv = document.getElementById("articleContent");
+    maindiv.replaceChildren();
+
+    const title = document.createElement("h2");
+    const desc = document.createElement("p");
+
+    title.textContent = article.title ?? "Untitled assignment";
+    desc.textContent = article.description ?? "No description available.";
+
+    maindiv.append(title, desc);
+}
 
 function setFavorites(id, title, add) {
     if (add) {
@@ -101,3 +136,4 @@ function setArticleSort() {
         searchArticles(search, true);
     }
 }
+
