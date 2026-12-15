@@ -1,10 +1,22 @@
-searchArticles();
+const userId = document.querySelector('meta[name="user-id"]')?.content;
+const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? "";
 
-document.getElementById("articleinput").addEventListener("input", () => {
-    const sortByName = document.getElementById("articlesort").textContent === "Name";
-    const search = document.getElementById("articleinput").value.toLowerCase();
-    searchArticles(search, sortByName);
-});
+// Set met de ids van de favoriete assignments van de ingelogde user
+let favoriteIds = new Set();
+
+loadFavorites().then(() => searchArticles());
+
+async function loadFavorites() {
+    if (!userId) return;
+    const res = await fetch(`/api/users/${userId}/favorites`, {
+        headers: { "Accept": "application/json" },
+    });
+    if (!res.ok) return;
+    const favorites = await res.json();
+    favoriteIds = new Set(favorites.map((fav) => fav.id));
+}
+
+document.getElementById("articleinput").addEventListener("input", refreshArticles);
 
 document.getElementById("articlesort").addEventListener("click", () => {
     setArticleSort();
@@ -37,6 +49,11 @@ async function searchArticles(search = "", sortByName = true) {
         }
         return tagNames.some((tag) => tag.toLowerCase().includes(search.toLowerCase()));
     });
+
+    // Favorieten bovenaan, verder blijft de volgorde van de API behouden
+    filteredData.sort((a, b) => Number(favoriteIds.has(b.id)) - Number(favoriteIds.has(a.id)));
+
+    const selectedId = document.getElementById("articleContent").dataset.articleId;
     
     for (let i = 0; i < filteredData.length; i++) {
         const article = filteredData[i];
@@ -50,6 +67,9 @@ async function searchArticles(search = "", sortByName = true) {
         const favButton = document.createElement("input");
 
         articleDiv.setAttribute("class", "articleDiv");
+        if (String(article.id) === selectedId) {
+            articleDiv.classList.add("selected");
+        }
 
         articleDiv.addEventListener("click", () => {
             document.querySelectorAll(".articleDiv.selected").forEach((selectedArticle) => {
@@ -75,13 +95,13 @@ async function searchArticles(search = "", sortByName = true) {
         
         favButton.setAttribute("class", "favButton");
         favButton.setAttribute("type", "checkbox");
+        favButton.setAttribute("aria-label", `${article.title ?? "Assignment"} als favoriet markeren`);
+        favButton.checked = favoriteIds.has(article.id);
 
-        favButton.addEventListener("click", () => {
-            if (favButton.checked) {
-                setFavorites(i, article.title, true);
-            } else {
-                setFavorites(i, article.title, false);
-            }
+        // Klik op het knopje moet het artikel niet ook selecteren
+        favButton.addEventListener("click", (event) => event.stopPropagation());
+        favButton.addEventListener("change", () => {
+            setFavorite(article.id, favButton.checked, favButton);
         });
 
         maindiv.appendChild(articleDiv);
@@ -115,12 +135,49 @@ function displayContent(article) {
     maindiv.append(title, desc);
 }
 
-function setFavorites(id, title, add) {
-    if (add) {
-        console.log(`${id} ${title} added`);
-    } else {
-        console.log(`${id} ${title} removed`)
+async function setFavorite(assignmentId, add, checkbox) {
+    checkbox.disabled = true;
+
+    const url = add
+        ? `/api/users/${userId}/favorites`
+        : `/api/users/${userId}/favorites/${assignmentId}`;
+
+    try {
+        const res = await fetch(url, {
+            method: add ? "POST" : "DELETE",
+            headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "X-CSRF-TOKEN": csrfToken,
+            },
+            body: add ? JSON.stringify({ assignment_id: assignmentId }) : undefined,
+        });
+
+        // 404 bij verwijderen = was al geen favoriet, dus ook goed
+        if (!res.ok && !(res.status === 404 && !add)) {
+            throw new Error(`Status ${res.status}`);
+        }
+
+        if (add) {
+            favoriteIds.add(assignmentId);
+        } else {
+            favoriteIds.delete(assignmentId);
+        }
+
+        refreshArticles();
+    } catch (error) {
+        console.error("Favoriet opslaan mislukt:", error);
+        checkbox.checked = !add; // terugzetten naar vorige staat
+    } finally {
+        checkbox.disabled = false;
     }
+}
+
+// Lijst opnieuw tonen met de huidige zoekterm en sortering
+function refreshArticles() {
+    const sortByName = document.getElementById("articlesort").textContent === "Name";
+    const search = document.getElementById("articleinput").value.toLowerCase();
+    searchArticles(search, sortByName);
 }
 
 function setArticleSort() {
