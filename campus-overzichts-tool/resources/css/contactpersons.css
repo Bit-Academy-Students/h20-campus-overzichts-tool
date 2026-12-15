@@ -1,0 +1,593 @@
+/* Gedeelde styling voor de contactpersonen-pagina's (overzicht en aanmaken). */
+
+@font-face {
+    font-family: Nudista;
+    src: url(../css/fonts/nudistatrial-black.otf);
+}
+
+@font-face {
+    font-family: NudistaBold;
+    src: url(../css/fonts/NudistaTRIAL-Bold-BF676cb83c359eb.otf);
+}
+
+@font-face {
+    font-family: NudistaMedium;
+    src: url(../css/fonts/NudistaTRIAL-Medium-BF676cb83c618f4.otf);
+}
+
+html {
+    font-family: Nudista;
+    scrollbar-width: none;
+}
+
+input,
+select,
+textarea,
+button {
+    font-family: NudistaMedium;
+}
+
+body {
+    padding: 0;
+    margin: 0;
+}
+
+p {
+    font-family: NudistaMedium;
+}
+
+#display {
+    display: flex;
+    width: 100%;
+    height: 89.1vh;
+    background-color: black;
+}
+
+/* Zijpanelen (zelfde opbouw als het adminpanel) */
+.sidePanel {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+    box-sizing: border-box;
+    width: 25%;
+    min-width: 0;
+    height: 100%;
+    padding: 8px 12px 12px;
+    background-color: rgb(48, 48, 48);
+    color: white;
+}
+
+#personManage {
+    border-right: solid 1px gray;
+}
+
+#assignmentManage,
+#companyPicker {
+    border-left: solid 1px gray;
+}
+
+#companyPicker {
+    grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.panelBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+}
+
+.panelBarTitle {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.panelSearch {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #888;
+    border-radius: 3px;
+    background-color: rgb(72, 72, 72);
+    color: white;
+}
+
+.panelBar .panelSearch {
+    width: 58%;
+    flex: 1 1 auto;
+}
+
+.panelSearch::placeholder {
+    color: #ccc;
+}
+
+.panelList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    border: solid 1px gray;
+    border-radius: 5px;
+    background-color: rgb(72, 72, 72);
+    padding: 8px 0;
+    scrollbar-width: none;
+}
+
+.emptyText {
+    margin: 12px;
+    color: #ccc;
+    text-align: center;
+}
+
+/* Knoppen */
+.pinkButton {
+    display: inline-block;
+    border: 1px #E76762 solid;
+    border-radius: 3px;
+    color: white;
+    padding: 8px 10px;
+    background-color: #E53362;
+    transition: all 0.5s ease;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    font: inherit;
+    font-family: NudistaMedium;
+}
+
+.pinkButton:hover {
+    background-color: #702183;
+    font-weight: bold;
+    border: 1px purple solid;
+}
+
+.pinkButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    background-color: #E53362;
+    border-color: #E76762;
+    font-weight: normal;
+}
+
+.smallButton {
+    align-self: start;
+    padding: 4px 8px;
+    font-size: 13px;
+}
+
+.denyButton {
+    background-color: gray;
+    border-radius: 5px;
+    border: solid 1px darkgray;
+    color: white;
+    padding: 5px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.denyButton:hover {
+    background-color: #702183;
+    border-color: purple;
+}
+
+/* Kaarten in de lijsten */
+.personCard,
+.assignmentCard,
+.companyCard {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+    box-sizing: border-box;
+    width: 96%;
+    padding: 10px;
+    border: solid 1px gray;
+    border-radius: 5px;
+    background-color: black;
+    color: white;
+    text-align: left;
+    font: inherit;
+    transition: border-color 0.2s ease;
+}
+
+.personCard,
+.companyCard {
+    cursor: pointer;
+}
+
+.assignmentCard {
+    gap: 6px;
+    cursor: grab;
+}
+
+.personCard:hover,
+.companyCard:hover,
+.assignmentCard:hover {
+    border-color: #E53362;
+}
+
+.personCard.selected,
+.companyCard.selected {
+    background-image: linear-gradient(to right, black, black, #E53362);
+}
+
+.personCard.drop-hover {
+    outline: 2px dashed #E53362;
+    outline-offset: 2px;
+}
+
+.assignmentCard.dragging {
+    opacity: 0.5;
+}
+
+.cardTitle {
+    display: block;
+    margin: 0;
+    font-family: NudistaBold;
+    overflow-wrap: anywhere;
+}
+
+.cardSub {
+    display: block;
+    margin: 0;
+    font-family: NudistaMedium;
+    font-size: 13px;
+    color: #ccc;
+    overflow-wrap: anywhere;
+}
+
+/* Middenpaneel met details */
+#personDetail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 50%;
+    min-width: 0;
+    height: 100%;
+    overflow-y: auto;
+    padding: 24px;
+    background-color: black;
+    color: white;
+    scrollbar-width: none;
+}
+
+#detailContent {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1 0 auto;
+}
+
+.emptyState {
+    margin: auto;
+    color: #aaa;
+    text-align: center;
+}
+
+.detailHeader h2 {
+    margin: 0 0 4px;
+    font-family: NudistaBold;
+    overflow-wrap: anywhere;
+}
+
+.detailHeader p {
+    margin: 0;
+    color: #ccc;
+}
+
+.detailInfo {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 16px;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid gray;
+    border-radius: 5px;
+    background-color: rgb(48, 48, 48);
+    font-family: NudistaMedium;
+}
+
+.detailInfo dt {
+    font-family: NudistaBold;
+}
+
+.detailInfo dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.detailInfo a {
+    color: #E76762;
+}
+
+.detailSection h3 {
+    margin: 0 0 10px;
+}
+
+#dropZone {
+    display: grid;
+    place-items: center;
+    min-height: 80px;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 2px dashed gray;
+    border-radius: 5px;
+    color: #ccc;
+    font-family: NudistaMedium;
+    text-align: center;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#dropZone.drop-hover {
+    border-color: #E53362;
+    background-color: rgba(229, 51, 98, 0.12);
+    color: white;
+}
+
+.linkedList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.linkedCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid gray;
+    border-radius: 5px;
+    background-color: rgb(48, 48, 48);
+}
+
+.linkedCard p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.detailActions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: auto;
+}
+
+.statusMessage {
+    min-height: 1.25em;
+    margin: 0;
+    color: #a7e6a7;
+}
+
+.statusMessage.is-error {
+    color: #ff9a9a;
+}
+
+/* Aanmaakpagina */
+#formManage {
+    box-sizing: border-box;
+    width: 75%;
+    min-width: 0;
+    height: 100%;
+    overflow-y: auto;
+    padding: 32px 24px;
+    background-color: black;
+    scrollbar-width: none;
+}
+
+.personForm {
+    display: grid;
+    gap: 20px;
+    box-sizing: border-box;
+    width: min(720px, 100%);
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 32px);
+    border: 1px solid gray;
+    border-radius: 5px;
+    background-color: rgb(48, 48, 48);
+    color: white;
+}
+
+.formHeading h1 {
+    margin: 0 0 6px;
+    font-family: NudistaBold;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.formHeading p {
+    margin: 0;
+    color: #ccc;
+}
+
+.fieldRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.fieldGroup {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.fieldGroup > label,
+.fieldLabel {
+    font-family: NudistaBold;
+}
+
+.fieldGroup label span {
+    color: #ccc;
+    font-family: NudistaMedium;
+    font-size: 0.9rem;
+}
+
+.fieldGroup input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #888;
+    border-radius: 3px;
+    background-color: rgb(72, 72, 72);
+    color: white;
+    font-size: 1rem;
+}
+
+.fieldGroup input:focus,
+.panelSearch:focus {
+    border-color: #E53362;
+    outline: 3px solid rgba(229, 51, 98, 0.2);
+}
+
+.selectedCompany {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px dashed #888;
+    border-radius: 3px;
+    color: #ccc;
+}
+
+.selectedCompany.is-chosen {
+    border-style: solid;
+    border-color: #E53362;
+    color: white;
+}
+
+.formActions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.textLink {
+    color: #E76762;
+    font-family: NudistaMedium;
+}
+
+/* Donkere modus: zelfde zwarte vlakken als de andere pagina's */
+body.dark-mode .sidePanel,
+body.dark-mode .panelList,
+body.dark-mode .personCard,
+body.dark-mode .assignmentCard,
+body.dark-mode .companyCard,
+body.dark-mode #personDetail,
+body.dark-mode #formManage,
+body.dark-mode .detailInfo,
+body.dark-mode .linkedCard,
+body.dark-mode .personForm {
+    background-color: #000;
+    color: #e7eef4;
+}
+
+body.dark-mode .personCard.selected,
+body.dark-mode .companyCard.selected {
+    background-image: linear-gradient(to right, #000, #000, #e53362);
+}
+
+body.dark-mode .panelSearch,
+body.dark-mode .fieldGroup input {
+    background-color: #000;
+    color: #f3f7fa;
+    border-color: #527084;
+}
+
+/* Lichte modus */
+body:not(.dark-mode) .sidePanel {
+    background-color: #e8e8ed;
+    color: #202027;
+}
+
+body:not(.dark-mode) .panelList {
+    background-color: #fff;
+    border-color: #b7bec6;
+}
+
+body:not(.dark-mode) .panelSearch,
+body:not(.dark-mode) .fieldGroup input {
+    background-color: #fff;
+    color: #202027;
+    border-color: #aab2bb;
+}
+
+body:not(.dark-mode) .personCard,
+body:not(.dark-mode) .assignmentCard,
+body:not(.dark-mode) .companyCard {
+    background-color: #fff;
+    color: #202027;
+    border-color: #b7bec6;
+}
+
+body:not(.dark-mode) .personCard.selected,
+body:not(.dark-mode) .companyCard.selected {
+    background-image: linear-gradient(to right, #fff, #fff, #e53362);
+}
+
+body:not(.dark-mode) #personDetail,
+body:not(.dark-mode) #formManage {
+    background-color: #f4f4f6;
+    color: #202027;
+}
+
+body:not(.dark-mode) .detailInfo,
+body:not(.dark-mode) .linkedCard,
+body:not(.dark-mode) .personForm {
+    background-color: #fff;
+    color: #202027;
+    border-color: #d5d8de;
+}
+
+body:not(.dark-mode) .cardSub,
+body:not(.dark-mode) .emptyText,
+body:not(.dark-mode) .emptyState,
+body:not(.dark-mode) .detailHeader p,
+body:not(.dark-mode) #dropZone,
+body:not(.dark-mode) .formHeading p,
+body:not(.dark-mode) .fieldGroup label span,
+body:not(.dark-mode) .selectedCompany {
+    color: #626873;
+}
+
+body:not(.dark-mode) #dropZone.drop-hover,
+body:not(.dark-mode) .selectedCompany.is-chosen {
+    color: #202027;
+}
+
+body:not(.dark-mode) .statusMessage {
+    color: #236b3a;
+}
+
+body:not(.dark-mode) .statusMessage.is-error {
+    color: #b42318;
+}
+
+@media (max-width: 900px) {
+    #display {
+        height: auto;
+        min-height: 89.1vh;
+        flex-direction: column;
+    }
+
+    .sidePanel,
+    #personDetail,
+    #formManage {
+        width: 100%;
+    }
+
+    .sidePanel {
+        min-height: 50vh;
+    }
+
+    #personDetail {
+        min-height: 60vh;
+    }
+
+    .fieldRow {
+        grid-template-columns: 1fr;
+    }
+}
