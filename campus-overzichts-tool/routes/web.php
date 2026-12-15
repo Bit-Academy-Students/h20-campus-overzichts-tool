@@ -11,6 +11,10 @@ Route::get('/signup', function () {
     return view('signuppage');
 })->name('signup');
 
+Route::get('/signupredirect', function () {
+    return view('signupredirect');
+})->middleware(['auth', 'role:pending'])->name('signupredirect');
+
 Route::post('/login', [UserController::class, 'login'])->name('login')->middleware('throttle:5,1');
 
 Route::middleware(['auth', 'role:municipality,admin'])->group(function () {

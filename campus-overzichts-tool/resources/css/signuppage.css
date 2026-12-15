@@ -161,7 +161,8 @@ input:focus {
     gap: 8px;
 }
 
-#createAccount {
+#createAccount,
+.pending-page-button {
     transition: all 0.3s ease;
     color: white;
     background-color: #E53362;
@@ -170,8 +171,14 @@ input:focus {
     border-radius: 3px;
 }
 
-#createAccount:hover {
+#createAccount:hover,
+.pending-page-button:hover {
     padding: 5px 25px 5px 25px;
+}
+
+.pending-page-button {
+    display: inline-block;
+    text-decoration: none;
 }
 
 img#purmerend {
