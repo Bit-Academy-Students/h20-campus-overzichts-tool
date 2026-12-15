@@ -24,11 +24,11 @@ class ContactPersonController extends Controller
         $data = $request->validate([
             'client_id' => [
                 'nullable', 'required_without:contractor_id',
-                'prohibited_with:contractor_id', 'integer', 'exists:clients,id',
+                'prohibits:contractor_id', 'integer', 'exists:clients,id',
             ],
             'contractor_id' => [
                 'nullable', 'required_without:client_id',
-                'prohibited_with:client_id', 'integer', 'exists:contractors,id',
+                'prohibits:client_id', 'integer', 'exists:contractors,id',
             ],
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
