@@ -18,12 +18,12 @@
     <div id="display">
         <div id="mapDisplay">
             <div class="mapContainer">
-                <iframe id="map" src="https://www.openstreetmap.org/export/embed?bbox=4.9439334869384775%2C52.505982369321565%2C5.00229835510254%2C52.53220068377825&amp;layer=mapnik&marker=52.519084,4.973111"></iframe>
+                <div id="map" role="application" aria-label="Kaart met opdrachtnemers"></div>
             </div>
         </div>
         <div id="listDisplay">
             <div id="list">
-                
+                <button id="showAllContractors" class="contractor-map-item contractor-map-all" type="button">Alle opdrachtnemers bekijken</button>
             </div>
         </div>
     </div>

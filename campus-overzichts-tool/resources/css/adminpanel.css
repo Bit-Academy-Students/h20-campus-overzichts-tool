@@ -242,14 +242,27 @@ body {
 }
 
 #companyList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
     min-height: 0;
     width: 100%;
     box-sizing: border-box;
+    padding: 8px 0;
     border-radius: 5px;
     border: solid 1px gray;
     background-color: rgb(72, 72, 72);
     overflow-y: scroll;
     scrollbar-width: none;
+}
+
+#companyList > .userCard:first-child {
+    margin-top: 0;
+}
+
+#companyList > .userCard:last-child {
+    margin-bottom: 0;
 }
 
 #userBarSort, #companyBarSort {
@@ -264,7 +277,8 @@ body {
     cursor: pointer;
 }
 
-#userBarSort {
+#userBarSort,
+#companyBarSort {
     width: 150px;
 }
 
@@ -317,6 +331,41 @@ body {
 
 .userCard > details > button {
     margin: 8px 8px 0 0;
+}
+
+.userCard > .contractorDeleteButton {
+    display: none;
+    margin-left: auto;
+}
+
+#companyManage.is-delete-mode .contractorDeleteButton {
+    display: inline-block;
+}
+
+#companyManage.is-delete-mode .userCard {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+#companyManage.is-delete-mode .userCard > p {
+    flex: 1 1 0;
+    text-align: left;
+}
+
+#companyManage.is-delete-mode .userCard > details {
+    flex: 0 1 auto;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+#companyManage.is-delete-mode .userCard > details[open] {
+    flex: 0 0 100%;
+    margin: 0;
+}
+
+#companyManage.is-delete-mode .userCard > .contractorDeleteButton {
+    margin-left: 0;
 }
 
 .approveButton {
