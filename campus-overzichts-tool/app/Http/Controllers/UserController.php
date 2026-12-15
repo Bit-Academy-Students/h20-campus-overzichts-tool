@@ -43,8 +43,10 @@ class UserController extends Controller
         ]);
 
         $user = User::create($data + ['role' => 'pending']);
+        Auth::login($user);
+        $request->session()->regenerate();
 
-        return response()->json(['redirect' => route('login')], 201);
+        return response()->json(['redirect' => route('signupredirect')], 201);
     }
 
     // POST /login - inloggen met email + password (wachtwoord wordt server-side vergeleken met de hash).
@@ -62,7 +64,11 @@ class UserController extends Controller
 
         $request->session()->regenerate();
 
-        return response()->json(['redirect' => route('dashboard')]);
+        $redirect = Auth::user()->role === 'pending'
+            ? route('signupredirect')
+            : route('dashboard');
+
+        return response()->json(['redirect' => $redirect]);
     }
 
     // GET /api/users/{user} - één user.
