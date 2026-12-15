@@ -204,7 +204,7 @@ Fouten: `422` validatie mislukt (contractor of tag bestaat niet).
 |---|---|---|
 | GET | `/api/contact-persons` | alle contactpersonen |
 | GET | `/api/contact-persons/{id}` | één contactpersoon |
-| POST | `/api/contact-persons` | nieuwe contactpersoon (geeft nu `500`, zie bekende bug) |
+| POST | `/api/contact-persons` | nieuwe contactpersoon |
 | PATCH | `/api/contact-persons/{id}` | contactpersoon wijzigen |
 | DELETE | `/api/contact-persons/{id}` | contactpersoon verwijderen |
 
@@ -217,6 +217,18 @@ Regels:
 - Bij verwijderen blijven de assignments bestaan, maar hun `contact_person_id` wordt leeg.
 
 Fouten: `404` bestaat niet, `422` validatie mislukt.
+
+### Pagina's voor contactpersonen
+
+Deze pagina's staan in `routes/web.php` (voor `municipality` en `admin`) en gebruiken de endpoints hierboven.
+
+| URL | Bestanden | Doel |
+|---|---|---|
+| `/contact-persons` | `contactpersons.blade.php`, `js/lib/contactpersons.js` | overzicht: contactpersoon kiezen, artikel erop slepen of ontkoppelen, contactpersoon verwijderen |
+| `/contact-persons/create` | `contactpersoncreate.blade.php`, `js/lib/contactpersoncreate.js` | contactpersoon aanmaken en koppelen aan een client of contractor |
+
+Beide pagina's gebruiken `css/contactpersons.css`. Een artikel koppelen of ontkoppelen doet een
+`PATCH /api/assignments/{id}` met `contact_person_id`. Op het dashboard staat de contactpersoon onder het artikel.
 
 ## Nog te doen
 

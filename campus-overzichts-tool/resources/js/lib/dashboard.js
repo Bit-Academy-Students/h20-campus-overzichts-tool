@@ -132,7 +132,38 @@ function displayContent(article) {
     title.textContent = article.title ?? "Untitled assignment";
     desc.textContent = article.description ?? "No description available.";
 
+    maindiv.dataset.articleId = article.id;
     maindiv.append(title, desc);
+
+    if (article.contact_person_id) {
+        displayContactPerson(article);
+    }
+}
+
+async function displayContactPerson(article) {
+    const res = await fetch(`/api/contact-persons/${article.contact_person_id}`, {
+        headers: { "Accept": "application/json" },
+    });
+    if (!res.ok) return;
+
+    const person = await res.json();
+    const maindiv = document.getElementById("articleContent");
+
+    // Ondertussen een ander artikel aangeklikt? Dan niets tonen.
+    if (maindiv.dataset.articleId !== String(article.id)) return;
+
+    const heading = document.createElement("h3");
+    const info = document.createElement("p");
+
+    heading.textContent = "Contactpersoon";
+    info.textContent = [
+        `${person.first_name} ${person.last_name}`,
+        person.job_title,
+        person.email,
+        person.phone,
+    ].filter(Boolean).join("\n");
+
+    maindiv.append(heading, info);
 }
 
 async function setFavorite(assignmentId, add, checkbox) {
