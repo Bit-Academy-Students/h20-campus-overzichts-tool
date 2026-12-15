@@ -103,52 +103,126 @@ p {
     color: #E76762;
 }
 
-#openAssignMenu {
+#displayControls {
+    display: flex;
+    gap: 8px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 3;
+    transform: translateX(-50%);
+    transition: top 0.25s ease;
+}
+
+#display.assign-menu-open #displayControls {
+    top: 40%;
+}
+
+#openAssignMenu,
+#claimAssignment {
     margin: 0px;
     padding: 10px;
-    position: absolute;
-    top: 0px;
-    z-index: 2;
-    left: 50%;
-    transform: translateX(-50%);
     color: white;
     border: none;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
+    border-radius: 0 0 5px 5px;
     background-color: #E53362;
-    transition: top 0.25s ease, background-color 0.2s ease;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
     font-family: NudistaMedium;
 }
 
-#openAssignMenu:hover {
+#openAssignMenu:hover,
+#claimAssignment:hover:not(:disabled) {
     background-color: #702183;
+}
+
+#claimAssignment:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+#claimMessage {
+    position: absolute;
+    top: 46px;
+    left: 50%;
+    z-index: 2;
+    max-width: 90%;
+    margin: 0;
+    padding: 4px 8px;
+    transform: translateX(-50%);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.72);
+    color: white;
+    font-size: 0.85rem;
+    text-align: center;
 }
 
 #assignMenuContent {
     position: absolute;
-    top: 0px;
+    top: 0;
     left: 0;
+    z-index: 2;
+    box-sizing: border-box;
     width: 100%;
     height: 40%;
-    box-sizing: border-box;
-    padding: 20px;
-    overflow-y: scroll;
-    color: white;
-    background-color: rgb(48, 48, 48);
+    overflow-y: auto;
+    padding: 52px 20px 20px;
     border-bottom: 2px solid #E53362;
-    visibility: hidden;
+    background: rgb(48, 48, 48);
+    color: white;
     opacity: 0;
+    visibility: hidden;
     transition: opacity 0.25s ease, visibility 0.25s ease;
     scrollbar-width: none;
 }
 
-#display.assign-menu-open #assignMenuContent {
-    visibility: visible;
-    opacity: 1;
+.assign-menu-instructions {
+    margin: 0 0 12px;
 }
 
-#display.assign-menu-open #openAssignMenu {
-    top: 40%;
+#assignmentDropZone {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 88px;
+    padding: 12px;
+    border: 2px dashed #e76762;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.22);
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+#assignmentDropZone.is-drag-over {
+    border-color: #f2a4c9;
+    background: rgba(229, 51, 98, 0.22);
+}
+
+.drop-zone-placeholder {
+    margin: 0;
+    color: #d3d3d3;
+    text-align: center;
+}
+
+.assigned-company-chip {
+    padding: 8px 12px;
+    border: 1px solid #e76762;
+    border-radius: 999px;
+    background: #202027;
+    color: white;
+}
+
+#assignmentMessage {
+    min-height: 1.2em;
+    margin: 8px 0 0;
+    color: white;
+    text-align: center;
+}
+
+#display.assign-menu-open #assignMenuContent {
+    opacity: 1;
+    visibility: visible;
 }
 
 #companysearch {
@@ -242,6 +316,50 @@ p {
     top: 5px;
     left: 10px;
     right: 10px;
+}
+
+.company-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    width: 90%;
+    min-height: 68px;
+    flex: 0 0 auto;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid gray;
+    border-radius: 5px;
+    background: #000;
+    color: #fff;
+    cursor: grab;
+}
+
+.company-card:active {
+    cursor: grabbing;
+}
+
+.company-card.is-dragging {
+    opacity: 0.45;
+}
+
+.company-card-name {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+}
+
+.company-card-type {
+    color: #d3a8c2;
+    font-family: NudistaMedium;
+    font-size: 0.8rem;
+}
+
+.company-message {
+    margin: 14px;
+    color: white;
+    text-align: center;
 }
 
 input {

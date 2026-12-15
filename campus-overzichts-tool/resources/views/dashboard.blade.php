@@ -17,7 +17,7 @@
     ])
 </head>
 
-<body>
+<body data-current-user-id="{{ auth()->id() }}">
     <x-navbar />
     <div id="rowlayout">
         <div id="articlesearch">
@@ -33,8 +33,18 @@
         </div>
         <div id="display">
             <article id="articleContent" aria-live="polite"></article>
-            <div id="assignMenuContent" aria-hidden="true"><p>Test</p></div>
-            <button id="openAssignMenu" type="button" aria-expanded="false" aria-controls="assignMenuContent">Artikel</button>
+            <section id="assignMenuContent" aria-hidden="true" aria-label="Opdrachtmenu">
+                <p class="assign-menu-instructions">Sleep een bedrijf naar het vak om het aan dit artikel te koppelen.</p>
+                <div id="assignmentDropZone" aria-label="Sleep hier een bedrijf naartoe">
+                    <p class="drop-zone-placeholder">Selecteer eerst een artikel.</p>
+                </div>
+                <p id="assignmentMessage" role="status" aria-live="polite"></p>
+            </section>
+            <div id="displayControls">
+                <button id="openAssignMenu" type="button" aria-expanded="false" aria-controls="assignMenuContent">Opdrachtmenu</button>
+                <button id="claimAssignment" type="button" disabled>Artikel claimen</button>
+            </div>
+            <p id="claimMessage" role="status" aria-live="polite"></p>
         </div>
         <div id="companysearch">
             <input id="companyinput" type="text" placeholder="Zoek Bedrijven">
