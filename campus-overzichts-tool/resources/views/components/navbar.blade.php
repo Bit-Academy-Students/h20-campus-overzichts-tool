@@ -7,6 +7,7 @@
         <a class="navbutton" href="{{ route('dashboard') }}">Overzicht</a>
         <a class="navbutton" href="{{ route('articles.create') }}">Maken</a>
         <a class="navbutton" href="{{ route('waterlandmap') }}">Kaart</a>
+        <a class="navbutton" href="{{ route('contactpersons') }}">Contacten</a>
         <div id="dropDown">
             <a class="navbutton" id="accountBtn">Account</a>
             <div id="dropDownContent">
