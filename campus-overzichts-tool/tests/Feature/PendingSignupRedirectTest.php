@@ -25,7 +25,9 @@ test('pending users can view the review page', function () {
     $this->actingAs($user)
         ->get(route('signupredirect'))
         ->assertOk()
-        ->assertSee('Je account wordt gereviewd. Neem contact op met een administrator om je account goedgekeurd te krijgen.');
+        ->assertSee('Je account wordt gereviewd. Neem contact op met een administrator om je account goedgekeurd te krijgen.')
+        ->assertSee('Terug naar inloggen')
+        ->assertSee(route('loginpage'));
 });
 
 test('approved roles cannot view the pending review page', function (string $role) {

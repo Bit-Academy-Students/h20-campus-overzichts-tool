@@ -32,6 +32,7 @@
     <main id="formdiv">
         <h1>Account in behandeling</h1>
         <p>Je account wordt gereviewd. Neem contact op met een administrator om je account goedgekeurd te krijgen.</p>
+        <a class="pending-page-button" href="{{ route('loginpage') }}">Terug naar inloggen</a>
         <div id="trademark">
             <img src="{{ asset('icons/purmerendLogo.svg') }}" alt="Gemeente Purmerend" id="purmerend">
             <img src="{{ asset('images/ETC logo zwart.png') }}" alt="Tech Campus" id="techCampus">
