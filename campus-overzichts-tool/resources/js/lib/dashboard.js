@@ -1,11 +1,22 @@
-searchArticles();
-searchCompanies();
+const userId = document.querySelector('meta[name="user-id"]')?.content;
+const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? "";
 
-document.getElementById("articleinput").addEventListener("input", () => {
-    const sortByName = document.getElementById("articlesort").textContent === "Name";
-    const search = document.getElementById("articleinput").value.toLowerCase();
-    searchArticles(search, sortByName);
-});
+// Set met de ids van de favoriete assignments van de ingelogde user
+let favoriteIds = new Set();
+
+loadFavorites().then(() => searchArticles());
+
+async function loadFavorites() {
+    if (!userId) return;
+    const res = await fetch(`/api/users/${userId}/favorites`, {
+        headers: { "Accept": "application/json" },
+    });
+    if (!res.ok) return;
+    const favorites = await res.json();
+    favoriteIds = new Set(favorites.map((fav) => fav.id));
+}
+
+document.getElementById("articleinput").addEventListener("input", refreshArticles);
 
 document.getElementById("articlesort").addEventListener("click", () => {
     setArticleSort();
@@ -94,6 +105,11 @@ async function searchArticles(search = "", sortByName = true) {
         }
         return tagNames.some((tag) => tag.toLowerCase().includes(search.toLowerCase()));
     });
+
+    // Favorieten bovenaan, verder blijft de volgorde van de API behouden
+    filteredData.sort((a, b) => Number(favoriteIds.has(b.id)) - Number(favoriteIds.has(a.id)));
+
+    const selectedId = document.getElementById("articleContent").dataset.articleId;
     
     for (let i = 0; i < filteredData.length; i++) {
         const article = filteredData[i];
@@ -107,6 +123,9 @@ async function searchArticles(search = "", sortByName = true) {
         const favButton = document.createElement("input");
 
         articleDiv.setAttribute("class", "articleDiv");
+        if (String(article.id) === selectedId) {
+            articleDiv.classList.add("selected");
+        }
 
         articleDiv.addEventListener("click", () => {
             document.querySelectorAll(".articleDiv.selected").forEach((selectedArticle) => {
@@ -136,13 +155,13 @@ async function searchArticles(search = "", sortByName = true) {
         
         favButton.setAttribute("class", "favButton");
         favButton.setAttribute("type", "checkbox");
+        favButton.setAttribute("aria-label", `${article.title ?? "Assignment"} als favoriet markeren`);
+        favButton.checked = favoriteIds.has(article.id);
 
-        favButton.addEventListener("click", () => {
-            if (favButton.checked) {
-                setFavorites(i, article.title, true);
-            } else {
-                setFavorites(i, article.title, false);
-            }
+        // Klik op het knopje moet het artikel niet ook selecteren
+        favButton.addEventListener("click", (event) => event.stopPropagation());
+        favButton.addEventListener("change", () => {
+            setFavorite(article.id, favButton.checked, favButton);
         });
 
         maindiv.appendChild(articleDiv);
@@ -251,158 +270,8 @@ function displayContent(article) {
     title.textContent = article.title ?? "Untitled assignment";
     desc.textContent = article.description ?? "No description available.";
 
+    maindiv.dataset.articleId = article.id;
     maindiv.append(title, desc);
-}
-
-function renderAssignmentDropZone() {
-    assignmentDropZone.replaceChildren();
-
-    if (!selectedArticle) {
-        const placeholder = document.createElement("p");
-        placeholder.className = "drop-zone-placeholder";
-        placeholder.textContent = "Selecteer eerst een artikel.";
-        assignmentDropZone.append(placeholder);
-        return;
-    }
-
-    const assignedCompanies = [
-        ...(selectedArticle.clients ?? []).map((company) => company.name),
-        ...(selectedArticle.contractors ?? []).map((company) => company.name),
-    ];
-
-    if (!assignedCompanies.length) {
-        if (selectedArticle.client) assignedCompanies.push(selectedArticle.client.name);
-        if (selectedArticle.claim?.contractor) assignedCompanies.push(selectedArticle.claim.contractor.name);
-    }
-
-    if (assignedCompanies.length) {
-        assignedCompanies.forEach((name) => {
-            const company = document.createElement("span");
-            company.className = "assigned-company-chip";
-            company.textContent = name;
-            assignmentDropZone.append(company);
-        });
-        return;
-    }
-
-    const placeholder = document.createElement("p");
-    placeholder.className = "drop-zone-placeholder";
-    placeholder.textContent = "Sleep een bedrijf hiernaartoe.";
-    assignmentDropZone.append(placeholder);
-}
-
-function setAssignmentMessage(text) {
-    assignmentMessage.textContent = text;
-}
-
-async function assignCompanyToArticle(company) {
-    const relationName = company.type === "client" ? "clients" : "contractors";
-    const alreadyAssigned = (selectedArticle[relationName] ?? []).some(
-        (assignedCompany) => Number(assignedCompany.id) === Number(company.id),
-    );
-
-    if (alreadyAssigned) {
-        setAssignmentMessage(`${company.name} is al aan dit artikel gekoppeld.`);
-        return;
-    }
-
-    setAssignmentMessage(`Bedrijf koppelen: ${company.name}...`);
-
-    const headers = {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]')?.content ?? "",
-    };
-
-    try {
-        const response = await fetch(`/api/assignments/${selectedArticle.id}/companies`, {
-            method: "POST",
-            headers,
-            body: JSON.stringify({ company_type: company.type, company_id: company.id }),
-        });
-        const result = await response.json();
-        if (!response.ok) {
-            const validationErrors = Object.values(result.errors ?? {}).flat();
-            throw new Error(validationErrors[0] ?? result.message ?? "Het bedrijf kon niet worden gekoppeld.");
-        }
-        selectedArticle.clients = result.clients ?? [];
-        selectedArticle.contractors = result.contractors ?? [];
-
-        renderAssignmentDropZone();
-        setAssignmentMessage(`${company.name} is aan het artikel gekoppeld.`);
-    } catch (error) {
-        setAssignmentMessage(error.message);
-    }
-}
-
-function updateClaimButton() {
-    claimButton.disabled = !selectedArticle;
-
-    if (!selectedArticle) {
-        claimButton.textContent = "Artikel claimen";
-        return;
-    }
-
-    const claim = selectedArticle.claim;
-    if (!claim) {
-        claimButton.textContent = "Artikel claimen";
-        return;
-    }
-
-    if (Number(claim.user_id ?? claim.user?.id) === currentUserId) {
-        claimButton.textContent = "Claim intrekken";
-        return;
-    }
-
-    const userName = claim.user?.first_name;
-    claimButton.textContent = userName ? `Geclaimd door ${userName}` : "Artikel is geclaimd";
-    claimButton.disabled = true;
-}
-
-async function toggleSelectedArticleClaim() {
-    if (!selectedArticle || claimButton.disabled) return;
-
-    const claim = selectedArticle.claim;
-    claimButton.disabled = true;
-    setClaimMessage(claim ? "Claim intrekken..." : "Artikel claimen...");
-
-    try {
-        const headers = {
-            Accept: "application/json",
-            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]')?.content ?? "",
-        };
-
-        if (claim) {
-            const response = await fetch(`/api/assignment-claims/${claim.id}`, {
-                method: "DELETE",
-                headers,
-            });
-            if (!response.ok) {
-                const result = await response.json().catch(() => ({}));
-                const validationErrors = Object.values(result.errors ?? {}).flat();
-                throw new Error(validationErrors[0] ?? result.message ?? "De claim kon niet worden ingetrokken.");
-            }
-            selectedArticle.claim = null;
-            setClaimMessage("Claim ingetrokken.", 3000);
-        } else {
-            const response = await fetch("/api/assignment-claims", {
-                method: "POST",
-                headers: { ...headers, "Content-Type": "application/json" },
-                body: JSON.stringify({ assignment_id: selectedArticle.id }),
-            });
-            const result = await response.json();
-            if (!response.ok) {
-                const validationErrors = Object.values(result.errors ?? {}).flat();
-                throw new Error(validationErrors[0] ?? result.message ?? "Het artikel kon niet worden geclaimd.");
-            }
-            selectedArticle.claim = result;
-            setClaimMessage("Artikel geclaimd.", 3000);
-        }
-    } catch (error) {
-        setClaimMessage(error.message);
-    } finally {
-        updateClaimButton();
-    }
 }
 
 function setFavorites(id, title, add) {

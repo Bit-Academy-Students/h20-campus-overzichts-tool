@@ -48,6 +48,49 @@ test('admin can view favorites', function () {
     $response->assertOk();
 });
 
+test('user cannot view favorites of another user', function () {
+    $user = User::factory()->create(['role' => 'municipality']);
+    $otherUser = User::factory()->create(['role' => 'municipality']);
+
+    $response = $this->actingAs($user)->getJson("/api/users/{$otherUser->id}/favorites");
+
+    $response->assertForbidden();
+});
+
+test('admin cannot view favorites of another user', function () {
+    $admin = User::factory()->create(['role' => 'admin']);
+    $otherUser = User::factory()->create(['role' => 'municipality']);
+
+    $response = $this->actingAs($admin)->getJson("/api/users/{$otherUser->id}/favorites");
+
+    $response->assertForbidden();
+});
+
+test('user cannot add a favorite for another user', function () {
+    $user = User::factory()->create(['role' => 'municipality']);
+    $otherUser = User::factory()->create(['role' => 'municipality']);
+    $assignment = Assignment::factory()->create();
+
+    $response = $this->actingAs($user)->postJson("/api/users/{$otherUser->id}/favorites", [
+        'assignment_id' => $assignment->id,
+    ]);
+
+    $response->assertForbidden();
+    $this->assertDatabaseCount('assignment_favorites', 0);
+});
+
+test('user cannot remove a favorite of another user', function () {
+    $user = User::factory()->create(['role' => 'municipality']);
+    $otherUser = User::factory()->create(['role' => 'municipality']);
+    $assignment = Assignment::factory()->create();
+    $otherUser->favorites()->attach($assignment);
+
+    $response = $this->actingAs($user)->deleteJson("/api/users/{$otherUser->id}/favorites/{$assignment->id}");
+
+    $response->assertForbidden();
+    $this->assertDatabaseCount('assignment_favorites', 1);
+});
+
 // index tests
 
 test('municipality can view a list of their favorites', function () {
