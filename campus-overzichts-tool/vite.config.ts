@@ -17,6 +17,8 @@ export default defineConfig({
                 'resources/js/lib/navbar.js',
                 'resources/css/create.css',
                 'resources/js/lib/create.js',
+                'resources/css/signuppage.css',
+                'resources/js/lib/signuppage.js',
             ],
             refresh: true,
             fonts: [

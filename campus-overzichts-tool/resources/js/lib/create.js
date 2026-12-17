@@ -3,6 +3,59 @@
 changeNavbarTitle("Artikel Maken");
 
 const form = document.getElementById('articleForm');
+const contractorForm = document.getElementById('contractorForm');
+
+if (contractorForm) {
+    const contractorMessage = document.getElementById('contractorMessage');
+    const contractorSubmit = document.getElementById('submitContractor');
+
+    contractorForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        contractorMessage.textContent = '';
+        contractorMessage.classList.remove('is-error');
+        contractorSubmit.disabled = true;
+        contractorSubmit.textContent = 'Bezig met aanmaken...';
+
+        try {
+            const location = contractorForm.elements.address.value.trim();
+            const latitude = contractorForm.elements.latitude.value.trim();
+            const longitude = contractorForm.elements.longitude.value.trim();
+            const addressWithCoordinates = `${location} [lat=${latitude}; lon=${longitude}]`;
+
+            if (addressWithCoordinates.length > 255) {
+                throw new Error('De locatie is te lang om samen met de coördinaten op te slaan.');
+            }
+
+            const response = await fetch('/api/contractors', {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                },
+                body: JSON.stringify({
+                    name: contractorForm.elements.name.value.trim(),
+                    address: addressWithCoordinates,
+                    website: contractorForm.elements.website.value.trim() || null,
+                }),
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                const validationErrors = Object.values(result.errors ?? {}).flat();
+                throw new Error(validationErrors[0] ?? result.message ?? 'De opdrachtnemer kon niet worden aangemaakt.');
+            }
+
+            contractorForm.reset();
+            contractorMessage.textContent = 'Opdrachtnemer succesvol aangemaakt.';
+        } catch (error) {
+            contractorMessage.textContent = error.message;
+            contractorMessage.classList.add('is-error');
+        } finally {
+            contractorSubmit.disabled = false;
+            contractorSubmit.textContent = 'Opdrachtnemer aanmaken';
+        }
+    });
+}
 
 if (form) {
     const tagOptions = document.getElementById('tagOptions');
@@ -45,6 +98,19 @@ if (form) {
 
         label.append(checkbox, text);
         tagOptions.append(label);
+        sortTagOptions();
+    }
+
+    function sortTagOptions() {
+        const options = [...tagOptions.querySelectorAll('.tag-option')];
+        options.sort((a, b) =>
+            a.querySelector('span').textContent.localeCompare(
+                b.querySelector('span').textContent,
+                'nl',
+                { sensitivity: 'base' },
+            ),
+        );
+        options.forEach((option) => tagOptions.append(option));
     }
 
     addTagButton.addEventListener('click', () => {
@@ -55,7 +121,11 @@ if (form) {
     });
 
     saveNewTagButton.addEventListener('click', async () => {
-        const name = newTagName.value.trim();
+        const enteredName = newTagName.value.trim();
+        const name = enteredName
+            ? enteredName.charAt(0).toLocaleUpperCase('nl-NL') + enteredName.slice(1)
+            : '';
+        newTagName.value = name;
         tagMessage.textContent = '';
         tagMessage.classList.remove('is-error');
 

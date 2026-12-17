@@ -79,7 +79,9 @@ test('user can be created', function () {
         'password' => 'password123',
     ]);
 
-    $response->assertCreated();
+    $response->assertCreated()
+        ->assertJson(['redirect' => route('signupredirect')]);
+    $this->assertAuthenticatedAs(User::where('email', 'john.doe@example.com')->firstOrFail());
     $this->assertDatabaseHas('users', [
         'first_name' => 'John',
         'last_name' => 'Doe',

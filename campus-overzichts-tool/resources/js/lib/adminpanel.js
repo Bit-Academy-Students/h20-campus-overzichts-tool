@@ -10,6 +10,16 @@ document.getElementById("userBarSort").addEventListener("click", () => {
     cycleSort();
 })
 
+const companyDeleteToggle = document.getElementById("companyBarSort");
+const companyManage = document.getElementById("companyManage");
+companyDeleteToggle.textContent = "Bedrijf verwijderen";
+companyDeleteToggle.setAttribute("aria-pressed", "false");
+companyDeleteToggle.addEventListener("click", () => {
+    const deleteMode = companyManage.classList.toggle("is-delete-mode");
+    companyDeleteToggle.textContent = deleteMode ? "Klaar" : "Bedrijf verwijderen";
+    companyDeleteToggle.setAttribute("aria-pressed", String(deleteMode));
+});
+
 async function loadUsers(filter) {
     const res = await fetch("/api/users");
     const data = await res.json();
@@ -129,6 +139,7 @@ async function loadContractors() {
         const contact = document.createElement("p");
         const location = document.createElement("p");
         const website = document.createElement("p");
+        const remove = document.createElement("button");
 
         name.textContent = contractor.name;
         eMail.textContent = contractor.email ?? "Geen e-mailadres";
@@ -137,6 +148,10 @@ async function loadContractors() {
         contact.textContent = contractor.phone ?? "Geen telefoonnummer";
         location.textContent = [contractor.address, contractor.city].filter(Boolean).join(", ") || "Geen adres";
         website.textContent = contractor.website ?? "Geen website";
+        remove.type = "button";
+        remove.className = "denyButton contractorDeleteButton";
+        remove.textContent = "Verwijderen";
+        remove.addEventListener("click", () => deleteContractor(contractor));
 
         card.setAttribute("class", "userCard");
         name.setAttribute("class", "userName");
@@ -151,7 +166,32 @@ async function loadContractors() {
         details.appendChild(contact);
         details.appendChild(location);
         details.appendChild(website);
+        card.appendChild(remove);
     });
+}
+
+async function deleteContractor(contractor) {
+    if (!window.confirm(`Weet je zeker dat je ${contractor.name} wilt verwijderen?`)) return;
+
+    try {
+        const response = await fetch(`/api/contractors/${contractor.id}`, {
+            method: "DELETE",
+            headers: {
+                Accept: "application/json",
+                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+            },
+        });
+
+        if (!response.ok) {
+            const result = await response.json().catch(() => ({}));
+            const validationErrors = Object.values(result.errors ?? {}).flat();
+            throw new Error(validationErrors[0] ?? result.message ?? "Het bedrijf kon niet worden verwijderd.");
+        }
+
+        await loadContractors();
+    } catch (error) {
+        window.alert(error.message);
+    }
 }
 
 async function loadArticles() {

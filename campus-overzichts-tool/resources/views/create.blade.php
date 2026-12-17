@@ -19,7 +19,6 @@
     <main class="create-page">
         <header class="page-heading">
             <h1>Artikel aanmaken</h1>
-            <p>Deel nuttige informatie met de campusgemeenschap.</p>
         </header>
 
         <form id="articleForm" class="article-form">
@@ -53,6 +52,38 @@
             <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
             <button id="submitArticle" class="submit-button" type="submit">Artikel aanmaken</button>
         </form>
+
+        <section class="contractor-section" aria-labelledby="contractorHeading">
+            <header class="contractor-heading">
+                <h1 id="contractorHeading">Nieuwe opdrachtnemer</h1>
+            </header>
+            <form id="contractorForm" class="article-form">
+                <div class="field-group">
+                    <label for="contractorName">Naam</label>
+                    <input id="contractorName" name="name" type="text" maxlength="150" required>
+                </div>
+                <div class="field-group">
+                    <label for="contractorAddress">Locatie / adres</label>
+                    <input id="contractorAddress" name="address" type="text" maxlength="255" required>
+                </div>
+                <div class="field-group">
+                    <label for="contractorWebsite">Website</label>
+                    <input id="contractorWebsite" name="website" type="url" maxlength="255" placeholder="https://voorbeeld.nl">
+                </div>
+                <div class="contractor-coordinate-fields">
+                    <div class="field-group">
+                        <label for="contractorLatitude">Latitude</label>
+                        <input id="contractorLatitude" name="latitude" type="number" min="-90" max="90" step="any" placeholder="52.519084" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="contractorLongitude">Longitude</label>
+                        <input id="contractorLongitude" name="longitude" type="number" min="-180" max="180" step="any" placeholder="4.973111" required>
+                    </div>
+                </div>
+                <p id="contractorMessage" class="form-message" role="status" aria-live="polite"></p>
+                <button id="submitContractor" class="submit-button" type="submit">Opdrachtnemer aanmaken</button>
+            </form>
+        </section>
     </main>
 </body>
 
