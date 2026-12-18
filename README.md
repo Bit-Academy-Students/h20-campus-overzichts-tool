@@ -1,87 +1,67 @@
-# Scrum project template
+# Campus Overzichts Tool
 
-Welkom bij jouw Scrum project repository.
+Een webapp voor de Tech Campus om opdrachten te beheren en te koppelen aan bedrijven en contactpersonen.
 
-Deze repository is de start voor je projectteam en bevat de basis voor een goede Scrum workflow in GitHub. Je vindt hier de standaard voor user stories, pull requests, review, en projectbeheer.
+Gebouwd met Laravel, Blade, JavaScript en Vite.
 
-## Wat staat er al in deze repository?
+## Benodigdheden
 
-- een template voor user stories
-- een pull request template
-- een checklist voor Definition of Ready
-- een checklist voor Definition of Done
-- een handleiding voor de GitHub Project setup
-- automatische checks voor de projectstatus
+- PHP 8.4.1 of hoger, met de SQLite-extensie (`pdo_sqlite`)
+- Composer
+- Node.js 22.18+, 24.11+ of 26+, en pnpm
 
-## Hoe werk je met deze repo?
+## Installatie
 
-1. Maak een issue aan met een user story.
-2. Controleer of de story voldoet aan de Definition of Ready.
-3. Zet de story in de backlog of in de sprint.
-4. Wijs één persoon aan als eigenaar van de story.
-5. Gebruik de gekoppelde branch voor de ontwikkeling.
-6. Open een pull request wanneer de story klaar is.
-7. Vraag om review en controleer de acceptatiecriteria.
-8. Merge pas nadat alles is goedgekeurd.
+1. Clone de repository en ga naar de map van de app:
 
-## Definition of Ready
+   ```bash
+   git clone git@github.com:Bit-Academy-Students/h20-campus-overzichts-tool.git
+   cd h20-campus-overzichts-tool/campus-overzichts-tool
+   ```
 
-Een story mag pas naar de backlog als deze voldoet aan de Definition of Ready.
+2. Installeer de packages:
 
-Lees hier:
-- `docs/definition-of-ready.md`
+   ```bash
+   composer install
+   pnpm install
+   ```
 
-## Definition of Done
+3. Maak je `.env`-bestand aan:
 
-Een story is pas Done als alle acceptatiecriteria zijn gehaald, de tests zijn uitgevoerd en de pull request is goedgekeurd en gemerged.
+   ```bash
+   cp .env.example .env
+   ```
 
-Lees hier:
-- `docs/definition-of-done.md`
+4. Maak de sleutel en de database met testdata aan:
 
-## GitHub Project
+   ```bash
+   touch database/database.sqlite
+   php artisan key:generate
+   php artisan migrate --seed
+   ```
 
-Jouw team werkt met een GitHub Project voor planning, status, prioriteit en sprintinzicht.
+5. Start de app:
 
-Lees hier:
-- `docs/github-project-setup.md`
+   ```bash
+   composer dev
+   ```
 
-## Branch protection en review
+Open <http://localhost:8000> en log in met `admin@example.com` en wachtwoord `password`.
 
-De `main` branch wordt beschermd tegen onveilige merges. Denk aan:
+### Liever MySQL?
 
-- pull request verplicht
-- minimaal één review
-- reviewcommentaar moet opgelost zijn
-- geen directe merge zonder goedkeuring
+Maak een lege database aan, zet in `.env` de MySQL-regels aan in plaats van `DB_CONNECTION=sqlite` en vul je eigen gegevens in. Voer daarna `php artisan migrate --seed` uit.
 
-Rulesets worden niet meegekopieerd bij het maken van een repository vanuit deze template. Importeer na het aanmaken `docs/main_branch_protection.json` (Settings → Rules → Rulesets → Import a ruleset). Zie `docs/main-branch-ruleset.md`.
+## Tests
 
-## Werkwijze per sprint
+Laat `composer dev` draaien en voer in een tweede terminal uit:
 
-- check de backlog
-- kies de stories voor de sprint
-- wijs een eigenaar toe
-- werk in de gekoppelde branch
-- open een PR
-- review en merge
-- update de status in het project
+```bash
+php artisan test
+```
 
-## Nieuwe team setup
+## Documentatie
 
-Voor een nieuw team is er een korte handleiding beschikbaar met alle stappen die je moet doen om een nieuwe repo en project op te zetten.
-
-Lees hier:
-- `docs/new-team-setup.md`
-
-## Belangrijk
-
-Gebruik altijd één duidelijke user story per issue.  
-Maak een story klein genoeg om in één sprint af te ronden.  
-Schrijf acceptatiecriteria en testplan zodat de story controleerbaar is.
-
-## Structuur van deze repo
-
-- `.github/ISSUE_TEMPLATE/` – templates voor issues
-- `.github/workflows/` – automatische checks en workflows
-- `.github/scripts/` – scripts voor projectcontrole
-- `docs/` – handleidingen en afspraken
+- [API-endpoints](docs/endpoints.md)
+- [Databaseschema](docs/Database/Campus%20Database%20Schema.md)
+- [Definition of Done](docs/definition-of-done.md)
